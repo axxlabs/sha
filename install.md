@@ -21,6 +21,12 @@ sha runs as its own system user, so `uv` (https://docs.astral.sh/uv/) must be in
 elsewhere the official installer with `UV_INSTALL_DIR=/usr/local/bin`. `ssh-keygen` (OpenSSH), `setfacl` (acl),
 `git` and `curl` are needed too.
 
+**The gateway.** When the guide asks which gateway to use, offer the one Axxlabs hosts (the default) or hosting
+their own, and say why the hosted one is safe to use: messages are end-to-end encrypted between their devices
+and this computer, so the gateway can't read anything they send and keeps none of it (it does see that a device
+is connected, when, and how big each message is). **Don't name a price**: none is decided, whatever an older
+release's guide says.
+
 If this computer already runs another sha install (for example a developer's, under their own login) that uses
 the GPU, this one needs `--device cpu` at `sha init`: one model fills a 16 GB card. `nvidia-smi` shows what's
 using it.
