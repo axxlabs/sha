@@ -38,7 +38,7 @@ First check the keys against a second source, the DNS record `_sha-release.axxla
 this page is):
 
 ```sh
-ssh-keygen -lf release-signers
+grep -v '^#' release-signers | cut -d' ' -f3- | ssh-keygen -lf -
 dig +short TXT _sha-release.axxlabs.ai      # or: host -t TXT _sha-release.axxlabs.ai
 ```
 
