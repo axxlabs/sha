@@ -32,6 +32,7 @@ Releases are signed with the Axxlabs release keys. Write these lines to `release
 
 ```
 release@axxlabs.ai namespaces="sha-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBo/vBKnhOvC/AjvjysHBYaMvyl/Zitkfdg6PLRWqoNh release@axxlabs.ai
+release@axxlabs.ai namespaces="sha-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILpjOnUQBBiTFiMKrDR1hVwpmDTUJBRwwtYFqQjBt7YO release@axxlabs.ai
 ```
 
 First check the keys against a second source, the DNS record `_sha-release.axxlabs.ai` (it isn't hosted where
