@@ -29,18 +29,19 @@ h2{margin:0 0 24px;font-size:32px;line-height:1.15;font-weight:900}
 @media (prefers-reduced-motion: reduce){.e2e-flow{animation:none}}
 .diag-tall{display:none}
 @media (max-width: 760px){.diag-wide{display:none}.diag-tall{display:block;max-width:380px;margin:0 auto}h1{font-size:40px}.lead{font-size:19px}.hero-text{padding-top:0}section{padding:48px 0}}
-.hero{position:relative}
+.hero{position:relative;padding-top:32px}
 .hero::after{content:"";flex:0 0 100%;height:160vh}
 #chat{position:sticky;top:16px}
 @media (min-width: 761px){.hero-text{position:sticky;top:16px}}
 .views{position:relative;height:clamp(440px,calc(100vh - 190px),620px);overflow:hidden}
-.view{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;display:flex;flex-direction:column}
+.view{position:absolute;inset:0;overflow:hidden;visibility:hidden;transform:translateX(100%);transition:transform .45s ease,visibility 0s .45s;display:flex;flex-direction:column}
 .view.chat{justify-content:flex-end}
-.view.on{opacity:1;visibility:visible}
+.view.prev{transform:translateX(-100%)}
+.view.on{visibility:visible;transform:none;transition:transform .45s ease,visibility 0s}
 .dots{display:flex;gap:10px}
 .dot{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
 .dot[aria-current=true]{background:var(--accent)}
-@media (prefers-reduced-motion: reduce){.view{transition:none}}
+@media (prefers-reduced-motion: reduce){.view,.view.on{transition:none}}
 form{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
 .sr{position:absolute;left:-9999px}
 input[type=email]{flex:1 1 260px;min-height:48px;box-sizing:border-box;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
@@ -67,7 +68,28 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size
 </div>
 </div>
 <div class="views" id="views">
-<div class="view chat on" data-ph="Ask sha anything">
+<div class="view list on" data-ph="New topic…">
+<div style="padding: 0; display: flex; flex-direction: column; min-height: 100%">
+<div style="padding: 9px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; background: var(--soft)">Filter topics</div>
+<div style="padding: 0 14px">
+<div style="text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 0 2px">Last week</div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#45</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Dentist appointment moved</span><span aria-hidden="true" style="color: #3FA34D; font-weight: 800">✓</span><span style="font-size: 11px; color: var(--muted); flex: none">18:54</span></div>
+<div style="text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 0 2px">Yesterday</div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#63</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Bike light ordered online</span><span style="font-size: 11px; color: var(--muted); flex: none">14:28</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#64</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Calendar invite link not opening</span><span style="font-size: 11px; color: var(--muted); flex: none">14:30</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#65</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Weekend trip packing list</span><span style="font-size: 11px; color: var(--muted); flex: none">16:23</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#66</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Book club reminder</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Fri 17:00</span><span style="font-size: 11px; color: var(--muted); flex: none">21:26</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#69</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Supermarket cart check</span><span style="font-size: 11px; color: var(--muted); flex: none">22:26</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#72</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Daily joke email at 11am</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Wed 11:00</span><span style="font-size: 11px; color: var(--muted); flex: none">22:48</span></div>
+<div style="text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 0 2px">Today</div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#68</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">WhatsApp message to Jo</span><span aria-hidden="true" style="color: #3FA34D; font-weight: 800">✓</span><span style="font-size: 11px; color: var(--muted); flex: none">00:05</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#79</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Five-a-side WhatsApp reminders</span><span style="font-size: 11px; color: var(--muted); flex: none">10:18</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#80</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Courier collection cancelled</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Wed 07:00</span><span style="font-size: 11px; color: var(--muted); flex: none">11:19</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#75</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Daily 8am calendar check</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Wed 08:00</span><span style="font-size: 11px; color: var(--muted); flex: none">11:21</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#81</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Parcel pickup rebooked</span><span style="font-size: 11px; color: var(--muted); flex: none">12:29</span></div>
+</div></div>
+</div>
+<div class="view chat" data-ph="Ask sha anything">
 <div style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 12px">
 
 <div style="align-self: flex-end; max-width: 82%; background: var(--soft); border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; padding: 8px 12px">btw my wife is vegetarian, keep that in mind for bookings</div>
@@ -105,27 +127,6 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size
 </div>
 </div>
 </div>
-<div class="view list" data-ph="New topic…">
-<div style="padding: 0; display: flex; flex-direction: column; min-height: 100%">
-<div style="padding: 9px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; background: var(--soft)">Filter topics</div>
-<div style="padding: 0 14px">
-<div style="text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 0 2px">Last week</div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#45</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Dentist appointment moved</span><span aria-hidden="true" style="color: #3FA34D; font-weight: 800">✓</span><span style="font-size: 11px; color: var(--muted); flex: none">18:54</span></div>
-<div style="text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 0 2px">Yesterday</div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#63</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Bike light ordered online</span><span style="font-size: 11px; color: var(--muted); flex: none">14:28</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#64</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Calendar invite link not opening</span><span style="font-size: 11px; color: var(--muted); flex: none">14:30</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#65</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Weekend trip packing list</span><span style="font-size: 11px; color: var(--muted); flex: none">16:23</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#66</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Book club reminder</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Fri 17:00</span><span style="font-size: 11px; color: var(--muted); flex: none">21:26</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#69</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Supermarket cart check</span><span style="font-size: 11px; color: var(--muted); flex: none">22:26</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#72</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Daily joke email at 11am</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Wed 11:00</span><span style="font-size: 11px; color: var(--muted); flex: none">22:48</span></div>
-<div style="text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 0 2px">Today</div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#68</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">WhatsApp message to Jo</span><span aria-hidden="true" style="color: #3FA34D; font-weight: 800">✓</span><span style="font-size: 11px; color: var(--muted); flex: none">00:05</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#79</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Five-a-side WhatsApp reminders</span><span style="font-size: 11px; color: var(--muted); flex: none">10:18</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#80</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Courier collection cancelled</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Wed 07:00</span><span style="font-size: 11px; color: var(--muted); flex: none">11:19</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#75</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Daily 8am calendar check</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Wed 08:00</span><span style="font-size: 11px; color: var(--muted); flex: none">11:21</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#81</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Parcel pickup rebooked</span><span style="font-size: 11px; color: var(--muted); flex: none">12:29</span></div>
-</div></div>
-</div>
 <div class="view chat" data-ph="Ask sha anything">
 <div style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 12px">
 <div style="align-self: flex-end; max-width: 82%; background: var(--soft); border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; padding: 8px 12px">Message the family on WhatsApp: who's coming for Christmas lunch and what everyone can bring</div>
@@ -149,12 +150,12 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size
 </div>
 </div>
 <div style="padding: 10px 12px 14px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 8px">
-<div style="flex: 1; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 9px 14px; color: var(--muted); font-size: 13px" id="ph">Ask sha anything</div>
+<div style="flex: 1; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 9px 14px; color: var(--muted); font-size: 13px" id="ph">New topic…</div>
 <div aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></div>
 </div>
 </div>
 </div>
-<div class="dots" role="group" aria-label="Example conversations"><button type="button" class="dot" aria-label="Restaurant booking" aria-current="true"></button><button type="button" class="dot" aria-label="Topic list" aria-current="false"></button><button type="button" class="dot" aria-label="Family WhatsApp" aria-current="false"></button></div>
+<div class="dots" role="group" aria-label="Example conversations"><button type="button" class="dot" aria-label="Topic list" aria-current="true"></button><button type="button" class="dot" aria-label="Restaurant booking" aria-current="false"></button><button type="button" class="dot" aria-label="Family WhatsApp" aria-current="false"></button></div>
 </div>
 </section>
 
@@ -288,7 +289,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size
 var hero=document.querySelector('.hero'),views=[].slice.call(document.querySelectorAll('.view')),dots=[].slice.call(document.querySelectorAll('.dot')),ph=document.getElementById('ph'),cur=0;
 function range(){return Math.max(1,hero.offsetHeight-window.innerHeight)}
 function top(){return hero.getBoundingClientRect().top+window.pageYOffset}
-function show(i){if(i===cur)return;cur=i;views.forEach(function(v,k){v.classList.toggle('on',k===i)});dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});ph.textContent=views[i].getAttribute('data-ph')}
+function show(i){if(i===cur)return;cur=i;views.forEach(function(v,k){v.classList.toggle('on',k===i);v.classList.toggle('prev',k<i)});dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});ph.textContent=views[i].getAttribute('data-ph')}
 function upd(){var p=Math.min(.999,Math.max(0,(window.pageYOffset-top())/range()));show(Math.floor(p*views.length))}
 window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 dots.forEach(function(d,i){d.addEventListener('click',function(){window.scrollTo({top:top()+(i+.5)/views.length*range(),behavior:'smooth'})})});
