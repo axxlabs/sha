@@ -47,7 +47,6 @@ form{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
 input[type=email]{flex:1 1 260px;min-height:48px;box-sizing:border-box;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 button.go{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--accent);color:#1D1D1B;font:inherit;font-weight:800;cursor:pointer}
 .prompt{margin:20px 0 0;max-width:640px;padding:18px 22px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;line-height:1.5;user-select:all;overflow-wrap:anywhere}
-.needs{margin:20px 0 0;padding:0 0 0 20px;max-width:640px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:15px;color:var(--muted)}
 </style>
 </head>
@@ -274,16 +273,9 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size
 
 <section id="install">
 <h2>Install sha</h2>
-<p class="text">Open Claude Code, or another coding agent that can run commands, on the computer that will run sha, and say:</p>
+<p class="text">Tell your coding agent (Claude Code or similar):</p>
 <p class="prompt">Install sha for me by following https://axxlabs.ai/sha/install.md</p>
-<p class="text">It gets the newest release and checks its signature, checks your computer, asks you a few questions (your household's name and timezone, automatic updates), downloads the model, sets sha up as its own user, and pairs your phone.</p>
-<p class="text">Your phone reaches your computer through a gateway: the one Axxlabs runs, or your own. Either way it can't read anything you send. Messages are end-to-end encrypted between your phone and your computer, and the gateway only passes them on and keeps none of them.</p>
-<ul class="needs">
-<li>Linux with systemd 256 or later (Fedora 41+, Debian 13, Ubuntu 24.10+)</li>
-<li>An NVIDIA graphics card with 16 GB of memory</li>
-<li>32 GB of RAM and about 30 GB of free disk</li>
-</ul>
-<p class="text">The steps the agent follows are <a href="install.md">here</a>, so you can read them first, or follow them by hand.</p>
+<p class="text">It connects through our gateway or yours. Either way, end-to-end encrypted: the gateway can't read anything.</p>
 </section>
 
 <section>
