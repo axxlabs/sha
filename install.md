@@ -13,6 +13,18 @@ Rules for the agent:
 sha needs: Linux with systemd 256 or later, an NVIDIA GPU with 16 GB of memory, 32 GB of RAM and about 30 GB
 of free disk. The source is at https://github.com/axxlabs/sha-local-llm (AGPL-3.0).
 
+## 0. Tools sha's own user will need
+
+sha runs as its own system user, so `uv` (https://docs.astral.sh/uv/) must be installed **for all users**, in
+`/usr/bin` or `/usr/local/bin`, not only in the person's home folder (`~/.local/bin`, `~/.cargo/bin`): check with
+`command -v uv`. If it isn't, show the person the command and let them run it: Fedora `sudo dnf install uv`;
+elsewhere the official installer with `UV_INSTALL_DIR=/usr/local/bin`. `ssh-keygen` (OpenSSH), `setfacl` (acl),
+`git` and `curl` are needed too.
+
+If this computer already runs another sha install (for example a developer's, under their own login) that uses
+the GPU, this one needs `--device cpu` at `sha init`: one model fills a 16 GB card. `nvidia-smi` shows what's
+using it.
+
 ## 1. Find the newest release
 
 ```sh
