@@ -28,13 +28,21 @@ Make a new, empty folder (for example `~/sha-install`) and download into it the 
 
 ## 2. Check it before running anything from it
 
-Releases are signed with the Axxlabs release key. Write this line to `release-signers` in that folder:
+Releases are signed with the Axxlabs release keys. Write these lines to `release-signers` in that folder:
 
 ```
-(no release key published yet: there is no release)
+(no release keys published yet: there is no release)
 ```
 
-Then:
+First check the keys against a second source, the DNS record `_sha-release.axxlabs.ai` (it isn't hosted where
+this page is):
+
+```sh
+ssh-keygen -lf release-signers
+dig +short TXT _sha-release.axxlabs.ai      # or: host -t TXT _sha-release.axxlabs.ai
+```
+
+Every `SHA256:…` fingerprint the first command prints must appear in the record. Then check the release:
 
 ```sh
 ssh-keygen -Y verify -f release-signers -I release@axxlabs.ai -n sha-release -s manifest.json.sig < manifest.json
@@ -42,8 +50,8 @@ sha256sum sha-local-llm-release-N.tar.gz
 ```
 
 The first must say `Good "sha-release" signature for release@axxlabs.ai`; the second must print the `sha256`
-in `manifest.json`'s `archive`. If either doesn't, **stop**: tell the person the download can't be trusted,
-and run nothing from it.
+in `manifest.json`'s `archive`. If a fingerprint is missing from the record or either check fails, **stop**:
+tell the person the download can't be trusted, and run nothing from it.
 
 ## 3. Unpack and follow its own guide
 
