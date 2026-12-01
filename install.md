@@ -33,12 +33,13 @@ release@axxlabs.ai namespaces="sha-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA
 
 ```sh
 grep -v '^#' release-signers | cut -d' ' -f3- | ssh-keygen -lf -   # each SHA256:… must be in the next line's output
-dig +short TXT _sha-release.axxlabs.ai
+curl -fsS -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?type=TXT&name=_sha-release.axxlabs.ai'
 ssh-keygen -Y verify -f release-signers -I release@axxlabs.ai -n sha-release -s manifest.json.sig < manifest.json
 sha256sum sha-local-llm-release-N.tar.gz                           # must equal the manifest's archive sha256
 ```
 
-Any mismatch, or no `Good "sha-release" signature`: stop, run nothing from it.
+Any mismatch, or no `Good "sha-release" signature`: stop, run nothing from it. (DNS over HTTPS: axxlabs.ai has
+no DNSSEC, so plain DNS could be changed on the way.)
 
 ## 4. Set it up
 
@@ -51,5 +52,7 @@ Follow its `AGENTS.md`, "Setting up sha for a user". Where it differs from this 
 - **Gateway:** offer the Axxlabs one (default) or their own. Say why ours is safe: end-to-end encrypted, it can't
   read anything they send and keeps nothing; it only sees that a device connects, when, and message sizes. Name
   no price: none is decided.
-- **Gateway fingerprint:** `dig +short TXT _sha-gateway.axxlabs.ai`. Show it beside what `sha init` prints; the
-  person compares, not you. Mismatch: stop.
+- **Gateway fingerprint:** show this beside what `sha init` prints; the person compares, not you. Mismatch: stop.
+  ```sh
+  curl -fsS -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?type=TXT&name=_sha-gateway.axxlabs.ai'
+  ```
