@@ -1,0 +1,58 @@
+# Install sha
+
+This page is for a **coding agent** (Claude Code or another agent that can run commands) installing sha, a
+self-hosted assistant, on the computer it's running on, together with the person who owns it. A chat-only
+assistant can't run these commands; then this page is a checklist to follow by hand.
+
+Rules for the agent:
+- Run each command, read its output, and fix what it reports before going on. If something can't be fixed,
+  stop and tell the person why.
+- Anything needing `sudo` is shown to the person to run themselves. Never type a password you were given.
+- Never read, print or send the person's email, chats or memories, and never approve anything on their behalf.
+
+sha needs: Linux with systemd 256 or later, an NVIDIA GPU with 16 GB of memory, 32 GB of RAM and about 30 GB
+of free disk. The source is at https://github.com/axxlabs/sha-local-llm (AGPL-3.0).
+
+## 1. Find the newest release
+
+```sh
+curl -fsSL https://api.github.com/repos/axxlabs/sha-local-llm/releases/latest
+```
+
+Its `tag_name` is `release-N`. If the request fails with 404, or there's no `release-N`, there is **no release
+of sha yet**: tell the person, and stop.
+
+Make a new, empty folder (for example `~/sha-install`) and download into it the release's three files (their
+`browser_download_url`s): `manifest.json`, `manifest.json.sig`, and the archive `manifest.json` names
+(`sha-local-llm-release-N.tar.gz`).
+
+## 2. Check it before running anything from it
+
+Releases are signed with the Axxlabs release key. Write this line to `release-signers` in that folder:
+
+```
+(no release key published yet: there is no release)
+```
+
+Then:
+
+```sh
+ssh-keygen -Y verify -f release-signers -I release@axxlabs.ai -n sha-release -s manifest.json.sig < manifest.json
+sha256sum sha-local-llm-release-N.tar.gz
+```
+
+The first must say `Good "sha-release" signature for release@axxlabs.ai`; the second must print the `sha256`
+in `manifest.json`'s `archive`. If either doesn't, **stop**: tell the person the download can't be trusted,
+and run nothing from it.
+
+## 3. Unpack and follow its own guide
+
+```sh
+tar -xzf sha-local-llm-release-N.tar.gz
+cd sha-local-llm-release-N
+```
+
+Then follow `AGENTS.md` in that folder, section "Setting up sha for a user", from step 1. It checks the
+machine, sets up sha's own system user (one `sudo` command for the person), asks the person a few questions
+(the gateway, the household's name and timezone, automatic updates), downloads the model and pairs their
+phone.
