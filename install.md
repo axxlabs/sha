@@ -27,6 +27,12 @@ and this computer, so the gateway can't read anything they send and keeps none o
 is connected, when, and how big each message is). **Don't name a price**: none is decided, whatever an older
 release's guide says.
 
+The hosted gateway's key fingerprint, which `sha init` prints and the person compares themselves:
+
+```
+16A7 85B9 117B 5513 294F
+```
+
 If this computer already runs another sha install (for example a developer's, under their own login) that uses
 the GPU, this one needs `--device cpu` at `sha init`: one model fills a 16 GB card. `nvidia-smi` shows what's
 using it.
