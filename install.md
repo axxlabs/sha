@@ -31,7 +31,7 @@ Make a new, empty folder (for example `~/sha-install`) and download into it the 
 Releases are signed with the Axxlabs release keys. Write these lines to `release-signers` in that folder:
 
 ```
-(no release keys published yet: there is no release)
+release@axxlabs.ai namespaces="sha-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBo/vBKnhOvC/AjvjysHBYaMvyl/Zitkfdg6PLRWqoNh release@axxlabs.ai
 ```
 
 First check the keys against a second source, the DNS record `_sha-release.axxlabs.ai` (it isn't hosted where
