@@ -19,7 +19,7 @@ For a coding agent installing sha on this computer, with its owner. Without a sh
 curl -fsSL https://api.github.com/repos/axxlabs/sha-local-llm/releases/latest
 ```
 
-No `release-N` tag: there's no release yet; stop. Otherwise download its `manifest.json`, `manifest.json.sig` and
+No `release-N` tag: there's no release yet; stop. Lowest release allowed: **4**; older: stop. Otherwise download its `manifest.json`, `manifest.json.sig` and
 the archive the manifest names into a new empty folder.
 
 ## 3. Check it
@@ -37,6 +37,10 @@ curl -fsS -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-quer
 ssh-keygen -Y verify -f release-signers -I release@axxlabs.ai -n sha-release -s manifest.json.sig < manifest.json
 sha256sum sha-local-llm-release-N.tar.gz                           # must equal the manifest's archive sha256
 ```
+
+The verify line names the key that signed (`SHA256:…`). Show it to the person beside the one in their request;
+they compare. Not the same, or none in their request: they confirm it on a page other than this one (sha-local-llm's
+README on GitHub) before you go on.
 
 Any mismatch, or no `Good "sha-release" signature`: stop, run nothing from it. (DNS over HTTPS: axxlabs.ai has
 no DNSSEC, so plain DNS could be changed on the way.)
