@@ -8,6 +8,9 @@ The landing page for **sha, a self-hosted assistant**, published with GitHub Pag
   It holds the release key's public half; keep it the same as sha-local-llm's `deploy/release-signers`, and the
   fingerprint in the install line (`index.html`) and sha-local-llm's README the same as the everyday key's.
   "Lowest release allowed" is the oldest a new install may start from: raise it after a security fix.
+- `android/`: the Android icon pack (`sha-icons.apk`, signed with the key in `~/.config/sha/android-icons.keystore`,
+  never committed), the raw icons (`sha-android-icons.zip`, with `gen.py` to remake them) and `preview.png`. A new
+  APK needs a new SHA-256 on `android/index.html`.
 - Don't claim more than the product does: check claims against the code in sha-local-llm and sha-gateway.
 
 The product itself: [sha-local-llm](https://github.com/axxlabs/sha-local-llm) (runs on your computer) and
