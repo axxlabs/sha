@@ -2,8 +2,13 @@
 
 The landing page for **sha, a self-hosted assistant**, published with GitHub Pages from `main`.
 
-- `index.html`: the whole page, plain HTML and CSS, no JavaScript. Four sections: the hero (title, the phone
-  mock-up, a short paragraph), the diagram, how to install (the one line to give a coding agent), and a form to join the mailing list (it posts to a Google Form; the emails land in its responses).
+- `index.html`: the whole page, as a chat with sha in the look of the app (direction F): the hero wordmark, a blank
+  page with the welcome line, then one question and answer per section (what it is, why it is private, whether it is
+  safe, the computer it needs, how to install, the mailing list, which posts to a Google Form). One inline script
+  types each question and fades its answer in as it scrolls into view, fills the context line and runs the Copy
+  buttons. With no script, or with reduced motion, the page is the whole chat as text. Nothing loads from a third
+  party: no fonts, no libraries.
+  The "safe" answer links `security-fable.md`, which is not published yet: don't merge before that is decided.
 - `install.md`: the page a person gives their coding agent to install sha (served as raw Markdown, `.nojekyll`).
   It holds the release key's public half; keep it the same as sha-local-llm's `deploy/release-signers`, and the
   fingerprint in the install line (`index.html`) and sha-local-llm's README the same as the everyday key's.

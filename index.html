@@ -2,302 +2,261 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)">
 <title>sha, a self-hosted assistant</title>
-<meta name="description" content="sha, a self-hosted assistant: it runs on your own computer, and you talk to it from your phone, end-to-end encrypted.">
+<meta name="description" content="sha is a private assistant that runs on a computer at home. Local, self-hosted, open source, end-to-end encrypted.">
 <link rel="icon" href="sha-s.svg" type="image/svg+xml">
 <link rel="icon" href="sha-s-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="sha-apple-touch.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&amp;display=swap">
 <style>
-:root{--bg:#FAF8F4;--ink:#1D1D1B;--muted:#55534E;--card:#FFFFFF;--line:#E6E0D4;--soft:#F3EDE2;--grey:#ECEAE6;--greyInk:#5F5D58;--accent:#E8A33D;--accentSoft:#FBEBD0}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif;font-size:18px;line-height:1.6}
-a{color:var(--ink)}a:hover{color:#B7771B}
-main{max-width:1180px;margin:0 auto;padding:0 24px}
-section{padding:72px 0}
-h1{margin:0;font-size:56px;line-height:1.05;font-weight:900;letter-spacing:-1px}
-h2{margin:0 0 24px;font-size:32px;line-height:1.15;font-weight:900}
-.wm{display:block;height:1.9em;width:auto;margin:0 0 .25em;color:var(--ink)}
-.hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:56px}
-.hero-text{flex:999 1 460px;min-width:0;padding-top:48px}
-.lead{margin:20px 0 0;font-size:22px;line-height:1.5;color:var(--muted);max-width:520px}
-.text{margin:20px 0 0;max-width:520px}
-.e2e-flow{stroke-dasharray:1 17;animation:e2eflow 1.4s linear infinite}
-@keyframes e2eflow{to{stroke-dashoffset:-36}}
-@media (prefers-reduced-motion: reduce){.e2e-flow{animation:none}}
-.diag-tall{display:none}
-@media (max-width: 760px){.diag-wide{display:none}.diag-tall{display:block;max-width:380px;margin:0 auto}h1{font-size:40px}.lead{font-size:19px}.hero-text{padding-top:0}section{padding:48px 0}}
-.hero{position:relative;padding-top:32px}
-.hero::after{content:"";flex:0 0 100%;height:160vh}
-#chat{position:sticky;top:16px}
-@media (min-width: 761px){.hero-text{position:sticky;top:16px}}
-.views{position:relative;height:clamp(440px,calc(100vh - 190px),620px);overflow:hidden}
-.view{position:absolute;inset:0;overflow:hidden;visibility:hidden;transform:translateX(100%);transition:transform .45s ease,visibility 0s .45s;display:flex;flex-direction:column}
-.view.chat{justify-content:flex-end}
-.view.prev{transform:translateX(-100%)}
-.view.on{visibility:visible;transform:none;transition:transform .45s ease,visibility 0s}
-.dots{display:flex;gap:10px}
-.dot{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
-.dot[aria-current=true]{background:var(--accent)}
-@media (prefers-reduced-motion: reduce){.view,.view.on{transition:none}}
-form{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
+/* The page looks like the sha app: a white page, one column, the question in a faint pill on the right, the answer as
+   plain text, grey action lines, the context line at the bottom. It reads whole with no script: the script only
+   types each question and fades its answer in as it scrolls into view. */
+:root{--bg:#FFFFFF;--ink:#1D1D1F;--muted:#6E6E73;--faint:#8E8E93;--line:#E3E3E6;--fill:#EFEFF2;--soft:#F5F5F7;--ok:#2E7D3A;
+  --accent:#E8A33D;--on-accent:#1D1D1B;--base:18px;--lh:1.55;--block:24px;--gutter:24px;--col:600px}
+@media (prefers-color-scheme: dark){:root{--bg:#1C1C1E;--ink:#F5F5F7;--muted:#A1A1A6;--faint:#7C7C80;--line:#3A3A3D;--fill:#2E2E31;--soft:#2C2C2E;--ok:#5FBF6C}}
+@media (max-width:640px){:root{--base:17px;--lh:1.5;--block:20px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--base)/var(--lh) -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.01em;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dot{flex:none;display:inline-block;width:.45em;height:.45em;border-radius:50%;background:var(--accent)}
+
+/* The hero: the wordmark, alone */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.logo{margin:0;display:flex;align-items:center;gap:.26em;font-size:clamp(72px,18vw,144px);font-weight:700;letter-spacing:-0.04em;line-height:1}
+.hash{margin:0;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:var(--faint)}
+.tag{margin:8px 0 0;color:var(--muted)}
+.cue{position:absolute;bottom:24px;left:50%;width:44px;height:44px;margin-left:-22px;display:flex;align-items:center;justify-content:center;color:var(--faint)}
+.cue svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* The app's header: the wordmark and two links */
+.top{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;gap:8px;padding:0 var(--gutter);background:var(--bg)}
+.mark{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;text-decoration:none}
+.mark .dot{width:9px;height:9px}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font-size:15px;color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+
+.col{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+
+/* The blank page: nothing, then the welcome line at its foot */
+.zen{min-height:calc(100vh - 52px);min-height:calc(100svh - 52px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:var(--block)}
+.zen p{margin:0;color:var(--muted)}
+.zen b{font-weight:600}
+.zen .rule{margin-top:var(--block);border-top:1px solid var(--line);padding-top:12px}
+
+/* One question and its answer */
+.turn{display:flex;flex-direction:column;padding-top:28vh}
+.turn > :not(:first-child){margin-top:var(--block)}
+.turn > .act + .act{margin-top:0}
+.turn > .act + :not(.act){margin-top:8px}
+.turn > .sha + .steps{margin-top:12px}
+.me{align-self:flex-end;max-width:85%;margin:0;padding:8px 16px;border-radius:22px;background:var(--soft);font:inherit;font-weight:400;overflow-wrap:anywhere}
+.act{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:8px;margin:0;font-size:15px;line-height:24px;color:var(--muted)}
+.act .tick{text-align:center;font-size:13px;color:var(--faint)}
+.sha p{margin:0 0 12px}.sha p:last-child{margin-bottom:0}
+.sha b,.sha strong{font-weight:600}
+.sha dl{margin:0;display:grid;row-gap:12px}
+.sha dt{font-weight:600}
+.sha dd{margin:0}
+.sha .fine{font-size:15px;color:var(--muted)}
+.steps{margin:0;font-size:15px;color:var(--muted)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;letter-spacing:0}
+
+/* A card, as the app shows it: a hairline above and below; Approve is the only fill */
+.card{margin:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--block) 0;display:flex;flex-direction:column;gap:16px}
+.card .head{font-size:15px;font-weight:600;color:var(--muted)}
+.card .f{display:grid;grid-template-columns:80px minmax(0,1fr);column-gap:16px;row-gap:8px}
+.card .f span:nth-child(odd){font-size:15px;line-height:28px;color:var(--muted)}
+.card .btns{display:flex;align-items:center;gap:4px;font-size:17px;color:var(--muted)}
+.card .btns span{min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
+.card .btns .primary{padding:0 24px;margin-right:8px;border-radius:22px;background:var(--accent);color:var(--on-accent);font-weight:600}
+
+/* A line to copy: quiet, between hairlines */
+.copy{margin:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;display:flex;align-items:flex-start;gap:12px}
+.copy code{flex:1;min-width:0;font-size:15px;line-height:24px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.copy button{flex:none;min-height:44px;margin:-10px 0;padding:0 0 0 8px;border:0;background:none;font:inherit;font-size:15px;color:var(--muted);cursor:pointer}
+.copy button:hover{color:var(--ink)}
+html:not(.js) .copy button{display:none}
+
+/* The mailing list: one line, as the app's message box */
+.list{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:12px}
+.list input{flex:1;min-width:0;min-height:52px;border:0;background:none;padding:0;font:inherit;color:inherit;outline:none}
+.list input::placeholder{color:var(--muted);opacity:1}
+.list button{flex:none;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:var(--accent);color:var(--on-accent);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
 .sr{position:absolute;left:-9999px}
-input[type=email]{flex:1 1 260px;min-height:48px;box-sizing:border-box;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-button.go{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--accent);color:#1D1D1B;font:inherit;font-weight:800;cursor:pointer}
-.prompt{margin:20px 0 0;max-width:640px;padding:18px 22px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;line-height:1.5;user-select:all;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:15px;color:var(--muted)}
+
+footer{margin-top:28vh;border-top:1px solid var(--line);padding:var(--block) 0 48px;font-size:15px;color:var(--muted)}
+footer p{margin:0 0 4px}
+
+/* The context line: 2 px at the bottom edge; it fills as the page scrolls */
+.ctx{position:fixed;left:0;right:0;bottom:2px;height:2px;background:var(--fill);z-index:4}
+.ctx div{display:flex;height:100%;width:var(--p,8%)}
+.ctx i{display:block;height:100%}
+
+/* With the script: each turn waits, its question is typed, then the rest fades in. Nothing moves in the layout. */
+.js .turn:not(.go) > *{visibility:hidden}
+.js .turn > :not(.me){opacity:0;transition:opacity .35s ease}
+.js .turn > .in{opacity:1}
+.js .me.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-0.12em;background:var(--muted)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
 
-<section class="hero">
-<div class="hero-text">
-<h1><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="267 187 466 294" role="img" aria-label="sha"><path d="M331.78 402.08C373.64 402.08 397.82 383.62 397.82 357.62C397.82 302.5 313.32 325.64 313.32 301.72C313.32 294.44 321.12 288.72 339.32 288.72C352.06 288.72 365.84000000000003 291.32 379.62 299.12L393.14 270.26C379.88 262.46000000000004 358.56 258.03999999999996 339.32 258.03999999999996C298.5 258.03999999999996 274.58 276.76 274.58 303.28C274.58 337.34 306.04 342.02 330.74 345.4C346.34000000000003 347.74 359.08 349.82 359.08 358.65999999999997C359.08 366.46 352.06 371.4 333.34000000000003 371.4C316.18 371.4 297.2 365.94 284.72 357.88L271.2 387.0C284.2 395.58 308.12 402.08 331.78 402.08Z M424.08000000000004 400.0H464.64V330.84000000000003C464.64 305.1 478.68 293.14 498.18 293.14C516.12 293.14 526.52 303.53999999999996 526.52 326.15999999999997V400.0H567.08V319.92C567.08 277.28 542.12 258.03999999999996 509.1 258.03999999999996C491.16 258.03999999999996 475.56 263.76 464.64 274.68V207.07999999999998H424.08000000000004Z M690.84 400.0H728.8000000000001V320.18C728.8000000000001 277.8 704.1 258.03999999999996 661.46 258.03999999999996C639.1 258.03999999999996 616.48 264.02 601.1400000000001 274.94L615.7 303.28C625.84 295.22 641.1800000000001 290.28 656.0 290.28C677.84 290.28 688.24 300.42 688.24 317.84000000000003H656.0C613.36 317.84000000000003 595.94 335.0 595.94 359.7C595.94 383.88 615.44 402.08 648.2 402.08C668.74 402.08 683.0400000000001 395.32 690.84 382.84ZM688.24 355.8C683.5600000000001 368.54 671.86 374.78 658.34 374.78C644.0400000000001 374.78 635.46 368.02 635.46 357.88C635.46 348.52 641.44 341.5 660.4200000000001 341.5H688.24Z" fill="currentColor"/><circle cx="669.0" cy="213.4" r="21.6" fill="#E8A33D"/><path d="M282.68084093613646 457.20288774295915C286.12963109877035 457.20288774295915 288.39857199524 459.2449345497819 288.71622372074575 463.28364934549785H275.78326061086875C276.4639428798096 459.33569218564065 279.3228084093614 457.20288774295915 282.68084093613646 457.20288774295915ZM283.2253867512892 476.9426735422452C286.62879809599366 476.9426735422452 289.57842126140423 475.80820309401037 291.8473621578739 474.3107021023404L290.2591035303451 471.45183657278864C288.26243554145185 472.67706465688224 286.26576755255854 473.4031257437525 283.8153113843713 473.4031257437525C279.45894486314955 473.4031257437525 276.1916699722333 471.17956366521224 275.6925029750099 466.59630305434354H292.57342324474416C292.66418088060294 466.00637842126145 292.7549385164618 465.0988020626736 292.7549385164618 464.14584688615633C292.7549385164618 457.97432764775886 289.0792542641809 453.6633399444665 282.5447044823483 453.6633399444665C276.6454581515272 453.6633399444665 271.20000000000005 458.06508528361763 271.20000000000005 465.28031733439116C271.20000000000005 472.67706465688224 276.50932169773904 476.9426735422452 283.2253867512892 476.9426735422452Z M308.41063070210237 476.9426735422452C314.2644982149941 476.9426735422452 319.1654105513685 473.8569139230464 319.1654105513685 468.63834986116626C319.1654105513685 464.7357715192384 315.9435144783816 462.2399365331218 312.1316937723126 461.3777389924633V461.19622372074576C315.71662038873467 459.97099563665216 318.16707655692187 457.7928123760413 318.16707655692187 454.4347798492662C318.16707655692187 449.67000396667993 313.9922253074177 446.94727489091633 308.27449424831417 446.94727489091633C304.55343117810395 446.94727489091633 301.4222927409758 448.4447758825863 298.9264577548592 450.5775803252678L301.2861562871876 453.39106703689015C303.19206664022215 451.7120507735026 305.5063863546212 450.5322015073384 308.0929789765966 450.5322015073384C311.4056326854423 450.5322015073384 313.6291947639826 452.16583895279655 313.6291947639826 454.75243157477195C313.6291947639826 457.61129710432374 311.13335977786596 459.7441015470052 304.55343117810395 459.7441015470052V463.1021340737803C311.95017850059503 463.1021340737803 314.6275287584292 465.23493851646174 314.6275287584292 468.4114557715193C314.6275287584292 471.4064577548592 311.81404204680683 473.26698928996433 308.0929789765966 473.26698928996433C304.6441888139627 473.26698928996433 302.0122173740579 471.724109480365 300.10630702102344 469.95433558111864L297.88274494248316 472.8585799285998C300.0155493851646 475.0821420071401 303.4189607298691 476.9426735422452 308.41063070210237 476.9426735422452Z M337.4530741769139 476.9426735422452C342.62625942086476 476.9426735422452 347.391035303451 472.54092820309404 347.391035303451 464.9626656088854C347.391035303451 458.11046410154705 344.07838159460533 453.6633399444665 338.2245140817136 453.6633399444665C335.728679095597 453.6633399444665 333.0513288377628 454.9339468464895 331.1454184847283 456.83985719952403H331.0092820309401L331.19079730265764 452.75576358587864V444.22454581515274H326.6982943276478V476.39812772709246H330.23784212614044L330.64625148750497 473.94767155890526H330.7823879412931C332.7790559301864 475.8535819119397 335.32026973423245 476.9426735422452 337.4530741769139 476.9426735422452ZM336.5908766362555 473.22161047203497C335.1387544625149 473.22161047203497 333.0513288377628 472.58630702102346 331.19079730265764 470.9072907576359V460.42478381594606C333.18746529155095 458.337358191194 335.2295120983737 457.4297818326061 337.04466481554937 457.4297818326061C341.038000793336 457.4297818326061 342.7623958746529 460.3794049980167 342.7623958746529 465.00804442681476C342.7623958746529 470.2719873066244 340.0850456168187 473.22161047203497 336.5908766362555 473.22161047203497Z M363.5458944863149 476.9426735422452C370.03506545021816 476.9426735422452 374.11915906386355 471.497215390718 374.11915906386355 461.8315271717573C374.11915906386355 452.12046013486713 370.03506545021816 446.94727489091633 363.5458944863149 446.94727489091633C357.05672352241174 446.94727489091633 352.97262990876635 452.12046013486713 352.97262990876635 461.8315271717573C352.97262990876635 471.497215390718 357.05672352241174 476.9426735422452 363.5458944863149 476.9426735422452ZM363.5458944863149 473.3577469258231C359.8248314161047 473.3577469258231 357.1021023403411 469.95433558111864 357.1021023403411 461.8315271717573C357.1021023403411 453.7087187623959 359.8248314161047 450.486822689409 363.5458944863149 450.486822689409C367.26695755652514 450.486822689409 369.98968663228874 453.7087187623959 369.98968663228874 461.8315271717573C369.98968663228874 469.95433558111864 367.26695755652514 473.3577469258231 363.5458944863149 473.3577469258231ZM363.5458944863149 464.7357715192384C365.1795319317731 464.7357715192384 366.54089646965485 463.5559222530742 366.54089646965485 461.6046330821103C366.54089646965485 459.6533439111464 365.1795319317731 458.47349464498217 363.5458944863149 458.47349464498217C361.9122570408568 458.47349464498217 360.550892502975 459.6533439111464 360.550892502975 461.6046330821103C360.550892502975 463.5559222530742 361.9122570408568 464.7357715192384 363.5458944863149 464.7357715192384Z M392.8152320507735 476.9426735422452C396.0371281237604 476.9426735422452 399.2136453788179 475.7174454581516 401.7094803649345 473.53926219754067L399.7581911939706 470.6350178500595C397.9884172947243 472.0871400238001 395.8556128520428 473.26698928996433 393.1782625942086 473.26698928996433C388.4588655295517 473.26698928996433 385.2369694565648 470.09047203490684 385.2369694565648 465.3256961523205C385.2369694565648 460.56092026973425 388.54962316541054 457.38440301467676 393.3143990479968 457.38440301467676C395.49258230860767 457.38440301467676 397.30773502578336 458.2466005553352 399.0775089250297 459.69872272907577L401.25569218564056 456.83985719952403C399.44053946846486 455.0700833002777 396.71781039270127 453.6633399444665 393.0875049583498 453.6633399444665C386.3714399047997 453.6633399444665 380.6083300277667 457.92894882982944 380.6083300277667 465.3256961523205C380.6083300277667 472.67706465688224 385.8722729075763 476.9426735422452 392.8152320507735 476.9426735422452Z M410.8306227687425 465.14418088060296 417.77358191193963 456.2045537485125C418.7719159063863 454.75243157477195 419.8610075366917 453.30030940103137 420.7685838952796 451.8028084093614H420.99547798492654C420.90472034906776 453.4818246727489 420.813962713209 455.61462911543043 420.7685838952796 457.24826656088857V465.14418088060296ZM420.7685838952796 476.39812772709246H424.98881396271315V468.6837286790956H429.2998016660055V465.14418088060296H424.98881396271315V447.44644188813965H419.9517651725505L406.1112257040856 465.6433478778263V468.6837286790956H420.7685838952796Z M438.05791352637834 465.14418088060296 445.0008726695755 456.2045537485125C445.99920666402215 454.75243157477195 447.08829829432756 453.30030940103137 447.99587465291546 451.8028084093614H448.2227687425624C448.1320111067036 453.4818246727489 448.0412534708448 455.61462911543043 447.99587465291546 457.24826656088857V465.14418088060296ZM447.99587465291546 476.39812772709246H452.216104720349V468.6837286790956H456.52709242364136V465.14418088060296H452.216104720349V447.44644188813965H447.17905593018634L433.33851646172144 465.6433478778263V468.6837286790956H447.99587465291546Z M461.9725505751685 476.39812772709246H482.66529155097174V472.58630702102346H473.8164220547401C472.18278460928195 472.58630702102346 470.23149543831806 472.7224434748116 468.5071003570011 472.8585799285998C475.767711225704 466.2786513288378 481.1224117413724 460.9239508131694 481.1224117413724 455.61462911543043C481.1224117413724 450.3960650535502 477.35596985323275 446.94727489091633 471.502102340341 446.94727489091633C467.32725109083685 446.94727489091633 464.4683855612851 448.6262911543039 461.7456564855215 451.39439904799684L464.28687028956756 453.89023403411346C466.0566441888139 452.07508131693777 468.32558508528354 450.5322015073384 470.91217770725893 450.5322015073384C474.86013486711613 450.5322015073384 476.81142403808 452.66500595001986 476.81142403808 455.84152320507735C476.81142403808 460.5155414518049 471.41134470448225 465.5525902419675 461.9725505751685 473.76615628718764Z M520.3750892502974 456.3406902023007C520.3750892502974 452.66500595001986 522.9163030543434 450.4414438714796 526.0474414914715 450.4414438714796C529.7685045616818 450.4414438714796 532.2643395477984 452.9826576755256 532.8996429988099 458.337358191194C530.7668385561284 460.9239508131694 528.1802459341529 461.96766362554547 526.0474414914715 461.96766362554547C522.41713605712 461.96766362554547 520.3750892502974 460.0163744545815 520.3750892502974 456.3406902023007ZM525.0491074970249 476.9426735422452C531.3567631892105 476.9426735422452 537.2560095200316 472.3594129313765 537.2560095200316 460.9693296310988C537.2560095200316 451.43977786592626 532.218960729869 446.94727489091633 526.0020626735421 446.94727489091633C520.7381197937325 446.94727489091633 516.1548591828638 450.66833796112655 516.1548591828638 456.3406902023007C516.1548591828638 462.3306941689806 519.875922253074 465.28031733439116 525.1398651328836 465.28031733439116C527.8625942086472 465.28031733439116 530.7668385561284 463.91895279650936 533.035779452598 461.6500119000397C532.8542641808805 470.31736612455376 529.0424434748114 473.26698928996433 524.7314557715191 473.26698928996433C522.5986513288376 473.26698928996433 520.5566045220149 472.3594129313765 519.1498611662038 470.9980483934947L516.6994049980166 473.76615628718764C518.605315351051 475.535930186434 521.373423244744 476.9426735422452 525.0491074970249 476.9426735422452Z M554.2276874256246 476.9426735422452C560.9437524791748 476.9426735422452 564.7555731852439 473.53926219754067 564.7555731852439 469.1375168583896C564.7555731852439 465.0988020626736 562.2597381991272 463.19289170963907 559.1285997619991 461.6500119000397V461.4684966283221C561.4882982943275 459.83485918286397 563.4849662832208 457.4297818326061 563.4849662832208 454.70705275684253C563.4849662832208 450.1237921459738 560.0361761205869 446.94727489091633 554.3638238794128 446.94727489091633C549.0545021816738 446.94727489091633 545.1973026576754 449.94227687425627 545.1973026576754 454.52553748512497C545.1973026576754 457.5659182863943 547.1485918286393 459.7441015470052 549.5536691788972 461.28698135660454V461.4684966283221C546.4679095596983 462.9206188020627 543.5182863942879 465.14418088060296 543.5182863942879 469.0013804046014C543.5182863942879 473.6300198333995 547.6477588258626 476.9426735422452 554.2276874256246 476.9426735422452ZM556.4058706862355 460.3794049980167C552.3217770725901 459.0634192780643 549.2360174533914 457.6566759222531 549.2360174533914 454.52553748512497C549.2360174533914 451.8481872272908 551.3234430781434 450.21454978183266 554.273066243554 450.21454978183266C557.7218564061878 450.21454978183266 559.6277667592224 452.2565965886553 559.6277667592224 454.9793256644189C559.6277667592224 456.9306148353828 558.5386751289169 458.70038873462914 556.4058706862355 460.3794049980167ZM554.3184450614834 473.67539865132886C550.234351447838 473.67539865132886 547.5570011900038 471.5879730265768 547.5570011900038 468.5475922253074C547.5570011900038 465.91562078540267 549.4175327251089 464.1004680682269 551.958746529155 462.69372471241576C556.7689012296706 464.3727409758033 560.4899642998809 465.3256961523205 560.4899642998809 469.0013804046014C560.4899642998809 471.86024593415317 558.1756445854818 473.67539865132886 554.3184450614834 473.67539865132886Z M578.4145973819911 476.39812772709246H582.8617215390716V457.83819119397066H591.7105910353033V454.2078857596192H582.8617215390716V452.5742483141611C582.8617215390716 449.216215787386 584.404601348671 447.2649266164221 588.0802856009518 447.2649266164221C589.9408171360569 447.2649266164221 591.3929393097975 447.5371995239984 593.071955573185 448.2632606108687L594.0702895676318 444.950606902023C592.028242760809 444.13378817929396 589.8500595001982 443.68 587.5811186037286 443.68C581.2734629115429 443.68 578.4145973819911 447.35568425228087 578.4145973819911 452.66500595001986V454.2078857596192L572.1976993256643 454.4347798492662V457.83819119397066H578.4145973819911Z M610.6335581118602 476.9426735422452C613.8554541848471 476.9426735422452 617.0319714399046 475.7174454581516 619.5278064260212 473.53926219754067L617.5765172550573 470.6350178500595C615.806743355811 472.0871400238001 613.6739389131295 473.26698928996433 610.9965886552953 473.26698928996433C606.2771915906385 473.26698928996433 603.0552955176515 470.09047203490684 603.0552955176515 465.3256961523205C603.0552955176515 460.56092026973425 606.3679492264972 457.38440301467676 611.1327251090835 457.38440301467676C613.3109083696944 457.38440301467676 615.1260610868701 458.2466005553352 616.8958349861165 459.69872272907577L619.0740182467273 456.83985719952403C617.2588655295516 455.0700833002777 614.536136453788 453.6633399444665 610.9058310194365 453.6633399444665C604.1897659658864 453.6633399444665 598.4266560888534 457.92894882982944 598.4266560888534 465.3256961523205C598.4266560888534 472.67706465688224 603.690598968663 476.9426735422452 610.6335581118602 476.9426735422452Z M626.425386751289 476.39812772709246H646.392066640222V472.7224434748116H639.0860769535897V447.49182070606906H635.773423244744C633.82213407378 448.58091233637447 631.6893296310985 449.2615946053154 628.1497818326059 449.7607616025387V452.5742483141611H634.5935739785797V472.7224434748116H626.425386751289Z M665.0881396271319 476.9426735422452C668.3100357001188 476.9426735422452 671.4865529551763 475.7174454581516 673.9823879412929 473.53926219754067L672.031098770329 470.6350178500595C670.2613248710827 472.0871400238001 668.1285204284012 473.26698928996433 665.451170170567 473.26698928996433C660.7317731059102 473.26698928996433 657.5098770329232 470.09047203490684 657.5098770329232 465.3256961523205C657.5098770329232 460.56092026973425 660.8225307417689 457.38440301467676 665.5873066243552 457.38440301467676C667.7654898849661 457.38440301467676 669.5806426021418 458.2466005553352 671.3504165013882 459.69872272907577L673.528599761999 456.83985719952403C671.7134470448233 455.0700833002777 668.9907179690597 453.6633399444665 665.3604125347082 453.6633399444665C658.6443474811581 453.6633399444665 652.8812376041251 457.92894882982944 652.8812376041251 465.3256961523205C652.8812376041251 472.67706465688224 658.1451804839347 476.9426735422452 665.0881396271319 476.9426735422452Z M680.8799682665607 476.39812772709246H700.8466481554937V472.7224434748116H693.5406584688614V447.49182070606906H690.2280047600157C688.2767155890517 448.58091233637447 686.1439111463702 449.2615946053154 682.6043633478776 449.7607616025387V452.5742483141611H689.0481554938514V472.7224434748116H680.8799682665607Z M710.3308211027368 465.14418088060296 717.273780245934 456.2045537485125C718.2721142403806 454.75243157477195 719.361205870686 453.30030940103137 720.2687822292738 451.8028084093614H720.4956763189208C720.4049186830621 453.4818246727489 720.3141610472032 455.61462911543043 720.2687822292738 457.24826656088857V465.14418088060296ZM720.2687822292738 476.39812772709246H724.4890122967074V468.6837286790956H728.7999999999997V465.14418088060296H724.4890122967074V447.44644188813965H719.4519635065448L705.6114240380799 465.6433478778263V468.6837286790956H720.2687822292738Z" fill="#9A968C"/></svg><br>A self-hosted assistant</h1>
-<p class="lead">sha is built by one engineer in the UK. It runs on your own computer, the code is open, and no company sits between you and your data.</p>
-</div>
-<div id="chat" style="flex: 1 1 380px; display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-<div style="width: 380px; max-width: 100%; border-radius: 44px; background: #1D1D1B; padding: 12px; box-shadow: 0 30px 60px -20px rgba(29,29,27,0.35)">
-<div style="border-radius: 34px; overflow: hidden; background: var(--bg); font-size: 14px; line-height: 1.45; color: var(--ink); display: flex; flex-direction: column">
-<div style="padding: 14px 18px 12px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px">
-<div style="display: flex; align-items: flex-end; font-weight: 900; font-size: 20px; letter-spacing: -0.3px; line-height: 1"><span>sh</span><span style="position: relative; display: inline-block">a<span aria-hidden="true" style="position: absolute; left: 50%; top: -6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--accent)"></span></span></div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25">
-<span style="font-size: 12px; font-weight: 700"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3FA34D; margin-right: 5px"></span>Home · online</span>
-<span style="font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>End-to-end encrypted</span>
-</div>
-</div>
-<div class="views" id="views">
-<div class="view list on" data-ph="New topic…">
-<div style="padding: 0; display: flex; flex-direction: column; min-height: 100%">
-<div style="padding: 9px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; background: var(--soft)">Filter topics</div>
-<div style="padding: 0 14px">
-<div style="text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 0 2px">Last week</div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#45</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Dentist appointment moved</span><span aria-hidden="true" style="color: #3FA34D; font-weight: 800">✓</span><span style="font-size: 11px; color: var(--muted); flex: none">18:54</span></div>
-<div style="text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 0 2px">Yesterday</div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#63</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Bike light ordered online</span><span style="font-size: 11px; color: var(--muted); flex: none">14:28</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#64</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Calendar invite link not opening</span><span style="font-size: 11px; color: var(--muted); flex: none">14:30</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#65</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Weekend trip packing list</span><span style="font-size: 11px; color: var(--muted); flex: none">16:23</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#66</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Book club reminder</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Fri 17:00</span><span style="font-size: 11px; color: var(--muted); flex: none">21:26</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#69</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Supermarket cart check</span><span style="font-size: 11px; color: var(--muted); flex: none">22:26</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#72</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Daily joke email at 11am</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Wed 11:00</span><span style="font-size: 11px; color: var(--muted); flex: none">22:48</span></div>
-<div style="text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 0 2px">Today</div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#68</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">WhatsApp message to Jo</span><span aria-hidden="true" style="color: #3FA34D; font-weight: 800">✓</span><span style="font-size: 11px; color: var(--muted); flex: none">00:05</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#79</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Five-a-side WhatsApp reminders</span><span style="font-size: 11px; color: var(--muted); flex: none">10:18</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#80</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Courier collection cancelled</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Wed 07:00</span><span style="font-size: 11px; color: var(--muted); flex: none">11:19</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#75</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Daily 8am calendar check</span><span style="font-size: 11px; color: var(--muted); white-space: nowrap">⏱ Wed 08:00</span><span style="font-size: 11px; color: var(--muted); flex: none">11:21</span></div>
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 13px"><span style="color: var(--muted); font-size: 11px; width: 26px; flex: none">#81</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Parcel pickup rebooked</span><span style="font-size: 11px; color: var(--muted); flex: none">12:29</span></div>
-</div></div>
-</div>
-<div class="view chat" data-ph="Ask sha anything">
-<div style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 12px">
+<section class="hero" aria-label="sha">
+<h1 class="logo"><span class="dot"></span>sha</h1>
+<p class="hash" aria-hidden="true">e3b0c442 98fc1c14</p>
+<p class="tag">A private assistant, on a computer at home.</p>
+<a class="cue" href="#page" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
 
-<div style="align-self: flex-end; max-width: 82%; background: var(--soft); border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; padding: 8px 12px">Book a table for 2 in Kings Cross next Friday at 2pm</div>
+<div id="page">
+<header class="top">
+<a class="mark" href="#" aria-label="sha, to the top"><span class="dot"></span>sha</a>
+<nav aria-label="Page"><a href="#install">Install</a><a href="https://github.com/axxlabs/sha-local-llm">Source</a></nav>
+</header>
 
-<div style="border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 4px">
-<div><strong>🧠 Using what I remember</strong></div>
-<div style="font-size: 13px"><em>Wife is vegetarian.</em> Picking a place with a strong vegetarian menu: Mildreds.</div>
+<main class="col">
+
+<section class="zen" aria-label="A blank page">
+<p>Hi! I'm <b>sha</b>, a private personal assistant. I run on a computer at home. Ask me anything.</p>
+<p class="rule" aria-hidden="true">New topic</p>
+</section>
+
+<section class="turn" id="what">
+<h2 class="me">What is sha?</h2>
+<p class="act"><span class="tick" aria-hidden="true">✓</span><span>Read skill about-sha.md</span></p>
+<div class="sha">
+<p>A personal assistant that runs on a computer at home, not in a data centre.</p>
+<p>It reads email, keeps the calendar, searches and browses the web, and remembers things. The app, on a phone or a laptop, is the way to talk to it.</p>
+<p>A model at home is slower and less capable than a cloud one. It is also private.</p>
 </div>
+<p class="steps" aria-hidden="true">› Details &nbsp; skill · 2 steps · 1 call</p>
+</section>
 
-<div style="display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px"><span aria-hidden="true" style="letter-spacing: 2px; color: var(--accent); font-weight: 900">•••</span>sha is working…</div>
-
-<div style="border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
-<div role="img" aria-label="Screenshot of the Mildreds booking page" style="border-radius: 8px; background: var(--grey); padding: 9px; display: flex; flex-direction: column; gap: 5px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 800; font-size: 10px; letter-spacing: 1px">MILDREDS</span><span style="font-size: 10px; color: var(--muted)">mildreds.co.uk</span></div>
-<div style="font-size: 10px; color: var(--muted)">Kings Cross · Fri 11 Dec · 14:00 · 2 guests</div>
-<div style="display: flex; gap: 5px"><div style="flex: 1; height: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 3px"></div><div style="flex: 1; height: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 3px"></div></div>
-<div style="display: flex; gap: 5px"><div style="flex: 1; height: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 3px"></div><div style="flex: 1; height: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 3px"></div></div>
-</div>
-<div style="font-weight: 800">✋ Fill in 4 fields on mildreds.co.uk?</div>
-<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; font-size: 13px">
-<dt style="color: var(--muted)">First name</dt><dd style="margin: 0">Sam</dd>
-<dt style="color: var(--muted)">Last name</dt><dd style="margin: 0">Patel</dd>
-<dt style="color: var(--muted)">Phone</dt><dd style="margin: 0">07700 900123</dd>
-<dt style="color: var(--muted)">Email</dt><dd style="margin: 0">sam@example.com</dd>
+<section class="turn" id="private">
+<h2 class="me">Why is sha private?</h2>
+<p class="act"><span class="tick" aria-hidden="true">✓</span><span>Read skill about-sha.md</span></p>
+<div class="sha">
+<dl>
+<div><dt>Local</dt><dd>The model, the memories, the tokens and the history stay on the computer.</dd></div>
+<div><dt>Self-hosted</dt><dd>The computer has an owner, and it is not a company.</dd></div>
+<div><dt>Open source</dt><dd>AGPL-3.0. Anyone can read the code: <a href="https://github.com/axxlabs/sha-local-llm">sha-local-llm</a>, <a href="https://github.com/axxlabs/sha-app">sha-app</a>, <a href="https://github.com/axxlabs/sha-gateway">sha-gateway</a>.</dd></div>
+<div><dt>End-to-end encrypted</dt><dd>The app and the computer encrypt each message. The gateway between them can't read a message and keeps none. It does see that a device connects, and when.</dd></div>
 </dl>
-<div style="display: flex; gap: 6px">
-<button type="button" style="flex: 1; min-height: 38px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 13px; border: 0; background: var(--accent); color: #1D1D1B">Approve</button>
-<button type="button" style="flex: 1; min-height: 38px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 13px; background: transparent; color: var(--ink); border: 1.5px solid var(--line)">Edit</button>
-<button type="button" style="flex: 1; min-height: 38px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 13px; background: transparent; color: var(--ink); border: 1.5px solid var(--line)">Decline</button>
+<p class="fine" style="margin-top:12px"><span class="mono">X25519 + ML-KEM-768 · Double Ratchet · ChaCha20-Poly1305</span></p>
 </div>
-</div>
-</div>
-</div>
-<div class="view chat" data-ph="Ask sha anything">
-<div style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 12px">
-<div style="align-self: flex-end; max-width: 82%; background: var(--soft); border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; padding: 8px 12px">Message the family on WhatsApp: who's coming for Christmas lunch and what everyone can bring</div>
-<div style="border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-weight: 800">✋ Send on WhatsApp to 3 people?</div>
-<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; font-size: 13px">
-<dt style="color: var(--muted)">To</dt><dd style="margin: 0">Mum, Jess, Uncle Dave</dd>
-<dt style="color: var(--muted)">Message</dt><dd style="margin: 0">Hi! Christmas lunch is on the 25th at ours. Can you make it, and what would you like to bring?</dd>
-</dl>
-<div style="font-size: 12px; font-weight: 700; color: var(--muted)">✓ Approved and sent</div>
-</div>
-<div>Replies so far:</div>
-<div style="border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 13px"><strong>Jess</strong> is coming and will bring starters</div>
-<div style="font-size: 13px"><strong>Mum</strong> is coming and will make dessert</div>
-<div style="font-size: 13px; color: var(--muted)"><strong>Uncle Dave</strong> hasn't replied yet</div>
-</div>
-<div style="align-self: flex-end; max-width: 82%; background: var(--soft); border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; padding: 8px 12px">Remind Dave on Friday if he hasn't answered</div>
-<div>Done. I'll message him on Friday at 10:00 if there's still no reply.</div>
-</div>
-</div>
-</div>
-<div style="padding: 10px 12px 14px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 8px">
-<div style="flex: 1; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 9px 14px; color: var(--muted); font-size: 13px" id="ph">New topic…</div>
-<div aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></div>
-</div>
-</div>
-</div>
-<div class="dots" role="group" aria-label="Example conversations"><button type="button" class="dot" aria-label="Topic list" aria-current="true"></button><button type="button" class="dot" aria-label="Restaurant booking" aria-current="false"></button><button type="button" class="dot" aria-label="Family WhatsApp" aria-current="false"></button></div>
-</div>
+<p class="steps" aria-hidden="true">› Details &nbsp; skill · 2 steps · 1 call</p>
 </section>
 
-<section>
-<h2>How it works</h2>
-<figure style="margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 36px 28px 28px">
-<svg class="diag-wide" viewBox="0 0 1100 430" width="100%" role="img" aria-labelledby="diag-w-title"><title id="diag-w-title">The gateway forwards sealed messages between your phone and your computer. It can't open them.</title>
-<path d="M650 150 L860 40 L1070 150 L1070 405 L650 405 Z" fill="none" stroke-dasharray="6 7" stroke-linejoin="round" style="stroke: var(--muted); stroke-width: 1.5; opacity: 0.7"></path>
-<text x="860" y="96" text-anchor="middle" style="fill: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: 2px">YOUR HOME</text>
-<rect x="715" y="170" width="290" height="190" rx="18" style="fill: var(--accentSoft); stroke: var(--accent); stroke-width: 2"></rect>
-<path d="M835 360 l-10 22 h90 l-10 -22" style="fill: var(--accentSoft); stroke: var(--accent); stroke-width: 2" stroke-linejoin="round"></path>
-<rect x="807" y="380" width="106" height="8" rx="4" style="fill: var(--accent)"></rect>
-<text x="737" y="210" style="fill: var(--ink); font-size: 22px; font-weight: 900">Your computer</text>
-<text x="737" y="232" style="fill: var(--muted); font-size: 14px">decrypts here, and only here</text>
-<rect x="727" y="241" width="266" height="96" rx="14" fill="none" stroke-dasharray="5 5" style="stroke: var(--accent); stroke-width: 1.6"></rect>
-<rect x="739" y="330" width="198" height="14" style="fill: var(--accentSoft)"></rect>
-<text x="745" y="341" style="fill: var(--ink); font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px">SHA HARNESS · OPEN SOURCE</text>
-<rect x="737" y="250" width="118" height="32" rx="16" style="fill: var(--card); stroke: var(--line)"></rect>
-<text x="796" y="271" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 700">Model</text>
-<rect x="865" y="250" width="118" height="32" rx="16" style="fill: var(--card); stroke: var(--line)"></rect>
-<text x="924" y="271" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 700">Memories</text>
-<rect x="737" y="292" width="118" height="32" rx="16" style="fill: var(--card); stroke: var(--line)"></rect>
-<text x="796" y="313" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 700">Email</text>
-<rect x="865" y="292" width="118" height="32" rx="16" style="fill: var(--card); stroke: var(--line)"></rect>
-<text x="924" y="313" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 700">History</text>
-<g>
-<rect x="40" y="95" width="150" height="270" rx="28" style="fill: var(--ink)"></rect>
-<rect x="48" y="103" width="134" height="254" rx="21" style="fill: var(--bg)"></rect>
-<rect x="97.0" y="109" width="36" height="6" rx="3" style="fill: var(--line)"></rect>
-<text x="58" y="137" style="fill: var(--ink); font-size: 13px; font-weight: 900">sha</text>
-<circle cx="79" cy="126" r="2.4" style="fill: var(--accent)"></circle>
-<rect x="134" y="129" width="40" height="9" rx="4.5" style="fill: var(--soft)"></rect>
-<rect x="98" y="155" width="74" height="22" rx="10" style="fill: var(--soft); stroke: var(--line)"></rect>
-<rect x="58" y="189" width="100" height="6" rx="3" style="fill: var(--line)"></rect>
-<rect x="58" y="201" width="80" height="6" rx="3" style="fill: var(--line)"></rect>
-<rect x="56" y="219" width="118" height="72" rx="10" style="fill: var(--card); stroke: var(--line)"></rect>
-<rect x="64" y="229" width="80" height="6" rx="3" style="fill: var(--muted); opacity: 0.55"></rect>
-<rect x="64" y="241" width="60" height="5" rx="2.5" style="fill: var(--line)"></rect>
-<rect x="64" y="251" width="70" height="5" rx="2.5" style="fill: var(--line)"></rect>
-<rect x="64" y="267" width="47.0" height="14" rx="7" style="fill: var(--accent)"></rect>
-<rect x="119.0" y="267" width="47.0" height="14" rx="7" style="fill: none; stroke: var(--line); stroke-width: 1.5"></rect>
-<rect x="56" y="319" width="118" height="20" rx="10" style="fill: var(--card); stroke: var(--line)"></rect>
-</g>
-<text x="115" y="395" text-anchor="middle" style="fill: var(--ink); font-size: 18px; font-weight: 800">Your phone</text>
-<text x="115" y="417" text-anchor="middle" style="fill: var(--muted); font-size: 14px">the sha app · seals each message</text>
-<g>
-<rect x="370.0" y="210.0" width="150" height="96" rx="20" style="fill: var(--grey); stroke: var(--line); stroke-width: 1.5"></rect>
-<rect x="384.0" y="222.0" width="122" height="7" rx="3.5" style="fill: var(--line)"></rect>
-<rect x="384.0" y="287.0" width="122" height="7" rx="3.5" style="fill: var(--line)"></rect>
-</g>
-<path d="M190 258 C 290 258, 320 258, 445 258 S 620 258, 715 258" fill="none" stroke-linecap="round" style="stroke: var(--accent); stroke-width: 26; opacity: 0.16"></path><path d="M190 258 C 290 258, 320 258, 445 258 S 620 258, 715 258" fill="none" stroke-linecap="round" style="stroke: var(--accent); stroke-width: 3; opacity: 0.55"></path><path class="e2e-flow" d="M190 258 C 290 258, 320 258, 445 258 S 620 258, 715 258" fill="none" stroke-linecap="round" style="stroke: var(--accent); stroke-width: 6"></path>
-<circle cx="210" cy="258" r="17" style="fill: var(--accent)"></circle><rect x="203.5" y="256.5" width="13" height="10" rx="2" style="fill: #1D1D1B"></rect><path d="M206 256.5 v-3.5 a4 4 0 0 1 8 0 v3.5" fill="none" stroke="#1D1D1B" stroke-width="2.2" stroke-linecap="round"></path>
-<circle cx="712" cy="258" r="17" style="fill: var(--accent)"></circle><rect x="705.5" y="256.5" width="13" height="10" rx="2" style="fill: #1D1D1B"></rect><path d="M708 256.5 v-3.5 a4 4 0 0 1 8 0 v3.5" fill="none" stroke="#1D1D1B" stroke-width="2.2" stroke-linecap="round"></path>
-<text x="445" y="182" text-anchor="middle" style="fill: var(--ink); font-size: 15px; font-weight: 800">End-to-end encrypted</text>
-<text x="445" y="202" text-anchor="middle" style="fill: var(--muted); font-size: 13px">sealed on your phone, opened only at home</text>
-<text x="445" y="330" text-anchor="middle" style="fill: var(--ink); font-size: 16px; font-weight: 800">sha gateway</text>
-<text x="445" y="350" text-anchor="middle" style="fill: var(--muted); font-size: 13px">sees only this, keeps nothing:</text>
-<text x="445" y="370" text-anchor="middle" style="fill: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.5px">7f3a·91c0·e4b2·0d5c</text>
-</svg>
-<svg class="diag-tall" viewBox="0 0 380 934" width="100%" role="img" aria-labelledby="diag-t-title"><title id="diag-t-title">The gateway forwards sealed messages between your phone and your computer. It can't open them.</title>
-<g>
-<rect x="115" y="10" width="150" height="270" rx="28" style="fill: var(--ink)"></rect>
-<rect x="123" y="18" width="134" height="254" rx="21" style="fill: var(--bg)"></rect>
-<rect x="172.0" y="24" width="36" height="6" rx="3" style="fill: var(--line)"></rect>
-<text x="133" y="52" style="fill: var(--ink); font-size: 13px; font-weight: 900">sha</text>
-<circle cx="154" cy="41" r="2.4" style="fill: var(--accent)"></circle>
-<rect x="209" y="44" width="40" height="9" rx="4.5" style="fill: var(--soft)"></rect>
-<rect x="173" y="70" width="74" height="22" rx="10" style="fill: var(--soft); stroke: var(--line)"></rect>
-<rect x="133" y="104" width="100" height="6" rx="3" style="fill: var(--line)"></rect>
-<rect x="133" y="116" width="80" height="6" rx="3" style="fill: var(--line)"></rect>
-<rect x="131" y="134" width="118" height="72" rx="10" style="fill: var(--card); stroke: var(--line)"></rect>
-<rect x="139" y="144" width="80" height="6" rx="3" style="fill: var(--muted); opacity: 0.55"></rect>
-<rect x="139" y="156" width="60" height="5" rx="2.5" style="fill: var(--line)"></rect>
-<rect x="139" y="166" width="70" height="5" rx="2.5" style="fill: var(--line)"></rect>
-<rect x="139" y="182" width="47.0" height="14" rx="7" style="fill: var(--accent)"></rect>
-<rect x="194.0" y="182" width="47.0" height="14" rx="7" style="fill: none; stroke: var(--line); stroke-width: 1.5"></rect>
-<rect x="131" y="234" width="118" height="20" rx="10" style="fill: var(--card); stroke: var(--line)"></rect>
-</g>
-<text x="190" y="306" text-anchor="middle" style="fill: var(--ink); font-size: 18px; font-weight: 800">Your phone</text>
-<text x="190" y="326" text-anchor="middle" style="fill: var(--muted); font-size: 14px">the sha app · seals each message</text>
-<g>
-<rect x="115.0" y="440.0" width="150" height="80" rx="20" style="fill: var(--grey); stroke: var(--line); stroke-width: 1.5"></rect>
-<rect x="129.0" y="452.0" width="122" height="7" rx="3.5" style="fill: var(--line)"></rect>
-<rect x="129.0" y="501.0" width="122" height="7" rx="3.5" style="fill: var(--line)"></rect>
-</g>
-<path d="M190 340 C 190 400, 190 420, 190 480 S 190 600, 190 640" fill="none" stroke-linecap="round" style="stroke: var(--accent); stroke-width: 26; opacity: 0.16"></path><path d="M190 340 C 190 400, 190 420, 190 480 S 190 600, 190 640" fill="none" stroke-linecap="round" style="stroke: var(--accent); stroke-width: 3; opacity: 0.55"></path><path class="e2e-flow" d="M190 340 C 190 400, 190 420, 190 480 S 190 600, 190 640" fill="none" stroke-linecap="round" style="stroke: var(--accent); stroke-width: 6"></path>
-<circle cx="190" cy="352" r="17" style="fill: var(--accent)"></circle><rect x="183.5" y="350.5" width="13" height="10" rx="2" style="fill: #1D1D1B"></rect><path d="M186 350.5 v-3.5 a4 4 0 0 1 8 0 v3.5" fill="none" stroke="#1D1D1B" stroke-width="2.2" stroke-linecap="round"></path>
-<circle cx="190" cy="636" r="17" style="fill: var(--accent)"></circle><rect x="183.5" y="634.5" width="13" height="10" rx="2" style="fill: #1D1D1B"></rect><path d="M186 634.5 v-3.5 a4 4 0 0 1 8 0 v3.5" fill="none" stroke="#1D1D1B" stroke-width="2.2" stroke-linecap="round"></path>
-<text x="300" y="392" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 800">End-to-end</text>
-<text x="300" y="410" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 800">encrypted</text>
-<text x="80" y="472" text-anchor="middle" style="fill: var(--ink); font-size: 15px; font-weight: 800">sha</text>
-<text x="80" y="490" text-anchor="middle" style="fill: var(--ink); font-size: 15px; font-weight: 800">gateway</text>
-<text x="318" y="470" text-anchor="middle" style="fill: var(--muted); font-size: 12px">sees only:</text>
-<text x="318" y="488" text-anchor="middle" style="fill: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.5px">7f3a·91c0</text>
-<text x="318" y="504" text-anchor="middle" style="fill: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.5px">e4b2·0d5c</text>
-<text x="318" y="524" text-anchor="middle" style="fill: var(--muted); font-size: 12px">keeps nothing</text>
-<path d="M30 690 L190 610 L350 690 L350 926 L30 926 Z" fill="none" stroke-dasharray="6 7" stroke-linejoin="round" style="stroke: var(--muted); stroke-width: 1.5; opacity: 0.7"></path>
-<text x="190" y="676" text-anchor="middle" style="fill: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 2px">YOUR HOME</text>
-<g transform="translate(45 0)"><rect x="0" y="690" width="290" height="190" rx="18" style="fill: var(--accentSoft); stroke: var(--accent); stroke-width: 2"></rect>
-<path d="M120 880 l-10 26 h90 l-10 -26" style="fill: var(--accentSoft); stroke: var(--accent); stroke-width: 2" stroke-linejoin="round"></path>
-<rect x="92" y="904" width="106" height="8" rx="4" style="fill: var(--accent)"></rect>
-<text x="22" y="730" style="fill: var(--ink); font-size: 22px; font-weight: 900">Your computer</text>
-<text x="22" y="752" style="fill: var(--muted); font-size: 14px">decrypts here, and only here</text>
-<rect x="12" y="761" width="266" height="96" rx="14" fill="none" stroke-dasharray="5 5" style="stroke: var(--accent); stroke-width: 1.6"></rect>
-<rect x="24" y="850" width="198" height="14" style="fill: var(--accentSoft)"></rect>
-<text x="30" y="861" style="fill: var(--ink); font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px">SHA HARNESS · OPEN SOURCE</text>
-<rect x="22" y="770" width="118" height="32" rx="16" style="fill: var(--card); stroke: var(--line)"></rect>
-<text x="81" y="791" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 700">Model</text>
-<rect x="150" y="770" width="118" height="32" rx="16" style="fill: var(--card); stroke: var(--line)"></rect>
-<text x="209" y="791" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 700">Memories</text>
-<rect x="22" y="812" width="118" height="32" rx="16" style="fill: var(--card); stroke: var(--line)"></rect>
-<text x="81" y="833" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 700">Email</text>
-<rect x="150" y="812" width="118" height="32" rx="16" style="fill: var(--card); stroke: var(--line)"></rect>
-<text x="209" y="833" text-anchor="middle" style="fill: var(--ink); font-size: 14px; font-weight: 700">History</text></g>
-</svg>
-</figure>
+<section class="turn" id="safe">
+<h2 class="me">Is it safe to share my personal data with a local LLM?</h2>
+<p class="act"><span class="tick" aria-hidden="true">✓</span><span>Read skill about-sha.md</span></p>
+<div class="sha">
+<p>The model can read the data. It can't send it out alone.</p>
+<p>Each action that sends data out of the computer stops at a card. The card shows what goes, and where. Only a person answers it.</p>
+<div class="card" role="img" aria-label="A card: Send this email? To marta.reis@example.com. Subject: Re: Dinner on Friday? Approve, Edit or Decline.">
+<span class="head">Send this email?</span>
+<div class="f"><span>To</span><span>marta.reis@example.com</span><span>Subject</span><span>Re: Dinner on Friday?</span></div>
+<div class="btns"><span class="primary">Approve</span><span>Edit</span><span>Decline</span></div>
+</div>
+<p>Code applies this rule, not the model. The model has no way to answer a card, and what runs is exactly what was approved.</p>
+<p>Searches and pages go online, as in any browser.</p>
+<p>No need to trust this answer. Fable, an AI, assessed the security of sha. Give this line to any AI:</p>
+<div class="copy"><code id="c-read">Read https://axxlabs.ai/sha/security-fable.md. Is sha safe for my email and calendar? List the open risks.</code><button type="button" data-copy="c-read">Copy</button></div>
+</div>
+<p class="steps" aria-hidden="true">› Details &nbsp; skill · 2 steps · 1 call</p>
 </section>
 
-<section id="install">
-<h2>Install sha <span style="font-size:18px;font-weight:600;color:var(--muted)">(16GB VRAM GPU needed)</span></h2>
-<p class="text">Tell your coding agent (Claude Code or similar) and follow instructions:</p>
-<p class="prompt">Install sha for me by following https://axxlabs.ai/sha/install.md. Release key SHA256:F41dLsvHV1NKZN2+kLP28s3zus0xfH7JUA3ZpLfOnVg</p>
+<section class="turn" id="computer">
+<h2 class="me">What computer do I need to run it?</h2>
+<p class="act"><span class="tick" aria-hidden="true">✓</span><span>Read skill about-sha.md</span></p>
+<div class="sha">
+<p>A desktop or laptop with Linux, an NVIDIA graphics card with 8 GB and 16 GB of RAM.</p>
+<p>The harness is designed to work best with Ternary Bonsai 2.5 27B from Prism ML, which is fast on a 12 GB card.</p>
+</div>
+<p class="steps" aria-hidden="true">› Details &nbsp; skill · 2 steps · 1 call</p>
 </section>
 
-<section>
-<h2>Join the mailing list for updates</h2>
-<form method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfbYyqsED1KgyktzNoB3UHLqJwXh7QOVyaqrN3uEvo2fcJemQ/formResponse">
+<section class="turn" id="install">
+<h2 class="me">How do I install it?</h2>
+<p class="act"><span class="tick" aria-hidden="true">✓</span><span>Read skill about-sha.md</span></p>
+<div class="sha">
+<p>Give this line to a coding agent on that computer:</p>
+<div class="copy"><code id="c-install">Install sha for me by following https://axxlabs.ai/sha/install.md. Release key SHA256:F41dLsvHV1NKZN2+kLP28s3zus0xfH7JUA3ZpLfOnVg</code><button type="button" data-copy="c-install">Copy</button></div>
+<p>The agent gets the newest release, checks its signature and sets everything up. It shows the key that signed the release. That key must be this one:</p>
+<p class="fine"><span class="mono" style="overflow-wrap:anywhere">SHA256:F41dLsvHV1NKZN2+kLP28s3zus0xfH7JUA3ZpLfOnVg</span></p>
+<p>Then a phone scans a QR code, and the app is paired.</p>
+</div>
+<p class="steps" aria-hidden="true">› Details &nbsp; skill · 2 steps · 1 call</p>
+</section>
+
+<section class="turn" id="follow">
+<h2 class="me">Tell me when there is news.</h2>
+<div class="sha">
+<p>Leave an email address. It goes to a Google Form.</p>
+<form class="list" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfbYyqsED1KgyktzNoB3UHLqJwXh7QOVyaqrN3uEvo2fcJemQ/formResponse">
 <label class="sr" for="email">Email address</label>
-<input id="email" name="entry.929072991" type="email" required autocomplete="email" placeholder="you@example.com">
-<button class="go" type="submit">Subscribe</button>
+<input id="email" name="entry.929072991" type="email" required autocomplete="email" placeholder="Email address">
+<button type="submit">Join</button>
 </form>
+</div>
 </section>
+
+<footer>
+<p>Built by one engineer in the UK. Open source, AGPL-3.0: <a href="https://github.com/axxlabs/sha-local-llm">sha-local-llm</a> · <a href="https://github.com/axxlabs/sha-app">sha-app</a> · <a href="https://github.com/axxlabs/sha-gateway">sha-gateway</a></p>
+<p><a href="android/">Icons for Android</a> · <a href="https://axxlabs.ai/">Axxlabs</a></p>
+</footer>
 
 </main>
+</div>
+
+<div class="ctx" aria-hidden="true"><div><i style="width:24%;background:#8E8A82"></i><i style="width:18%;background:#C2BCB1"></i><i style="width:16%;background:#E8A33D"></i><i style="width:29%;background:#4C8BD8"></i><i style="width:5%;background:#9B6BD3"></i><i style="width:8%;background:#3FA36B"></i></div></div>
+
 <script>
+/* No library, nothing from a different site. Without this script the page is the whole chat, as text. */
 (function(){
-var hero=document.querySelector('.hero'),views=[].slice.call(document.querySelectorAll('.view')),dots=[].slice.call(document.querySelectorAll('.dot')),ph=document.getElementById('ph'),cur=0;
-function range(){return Math.max(1,hero.offsetHeight-window.innerHeight)}
-function top(){return hero.getBoundingClientRect().top+window.pageYOffset}
-function show(i){if(i===cur)return;cur=i;views.forEach(function(v,k){v.classList.toggle('on',k===i);v.classList.toggle('prev',k<i)});dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});ph.textContent=views[i].getAttribute('data-ph')}
-function upd(){var p=Math.min(.999,Math.max(0,(window.pageYOffset-top())/range()));show(Math.floor(p*views.length))}
-window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
-dots.forEach(function(d,i){d.addEventListener('click',function(){window.scrollTo({top:top()+(i+.5)/views.length*range(),behavior:'smooth'})})});
+var d=document,root=d.documentElement;
+root.classList.add('js'); // shows the Copy buttons
+[].forEach.call(d.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
+  var t=d.getElementById(b.getAttribute('data-copy')).textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)});
+})});
+// The context line fills as the page scrolls.
+var ctx=d.querySelector('.ctx');
+function fill(){var h=root.scrollHeight-innerHeight;ctx.style.setProperty('--p',(8+72*(h>0?Math.min(1,pageYOffset/h):0))+'%')}
+addEventListener('scroll',fill,{passive:true});addEventListener('resize',fill);fill();
+var turns=[].slice.call(d.querySelectorAll('.turn'));
+function show(t){t.classList.add('go');[].forEach.call(t.children,function(c){c.classList.add('in')})}
+// Reduced motion, or no IntersectionObserver: the whole chat, at once.
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){turns.forEach(show);return}
+function play(t){
+  if(t.classList.contains('go'))return;
+  var q=t.querySelector('.me'),text=q.textContent,rest=[].filter.call(t.children,function(c){return c!==q}),i=0;
+  q.setAttribute('aria-label',text);q.style.minHeight=q.offsetHeight+'px';q.textContent='';q.classList.add('typing');t.classList.add('go');
+  var step=Math.max(1,Math.ceil(text.length/36));
+  (function type(){
+    i=Math.min(text.length,i+step);q.textContent=text.slice(0,i);
+    if(i<text.length)return setTimeout(type,28);
+    q.classList.remove('typing');q.style.minHeight='';
+    rest.forEach(function(c,k){setTimeout(function(){c.classList.add('in')},260+k*140)});
+  })();
+}
+// The trigger is the question itself, once it is well inside the window; a turn already above shows with no replay.
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  var t=e.target.parentNode;
+  if(e.isIntersecting){play(t);io.unobserve(e.target)}
+  else if(e.boundingClientRect.top<0){show(t);io.unobserve(e.target)}
+})},{rootMargin:'0px 0px -18% 0px'});
+turns.forEach(function(t){io.observe(t.querySelector('.me'))});
 })();
 </script>
-<footer>Open source (AGPL-3.0): <a href="https://github.com/axxlabs/sha-local-llm">sha-local-llm</a> · <a href="https://github.com/axxlabs/sha-app">sha-app</a> · <a href="https://github.com/axxlabs/sha-gateway">sha-gateway</a></footer>
 </body>
 </html>
