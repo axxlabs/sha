@@ -29,7 +29,10 @@ a:hover{text-decoration-color:currentColor}
 
 /* The hero: the wordmark, alone */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
-.logo{margin:0;display:flex;align-items:center;gap:.26em;font-size:clamp(72px,18vw,144px);font-weight:700;letter-spacing:-0.04em;line-height:1}
+.logo{margin:0;font-size:clamp(72px,18vw,144px);font-weight:700;letter-spacing:-0.04em;line-height:1}
+/* The accent dot sits over the a, as an accent mark */
+.logo .a{position:relative;display:inline-block}
+.logo .a::after{content:"";position:absolute;left:50%;top:-.03em;width:.19em;height:.19em;margin-left:-.095em;border-radius:50%;background:var(--accent)}
 .hash{margin:0;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:var(--faint)}
 .tag{margin:8px 0 0;color:var(--muted)}
 .cue{position:absolute;bottom:24px;left:50%;width:44px;height:44px;margin-left:-22px;display:flex;align-items:center;justify-content:center;color:var(--faint)}
@@ -111,7 +114,7 @@ footer p{margin:0 0 4px}
 <body>
 
 <section class="hero" aria-label="sha">
-<h1 class="logo"><span class="dot"></span>sha</h1>
+<h1 class="logo">sh<span class="a">a</span></h1>
 <p class="hash" aria-hidden="true">e3b0c442 98fc1c14</p>
 <p class="tag">A private assistant, on a computer at home.</p>
 <a class="cue" href="#page" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -169,7 +172,7 @@ footer p{margin:0 0 4px}
 </div>
 <p>Code applies this rule, not the model. The model has no way to answer a card, and what runs is exactly what was approved.</p>
 <p>Searches and pages go online, as in any browser.</p>
-<p>No need to trust this answer. Fable, an AI, assessed the security of sha. The assessment comes soon. Then give this line to any AI:</p>
+<p>sha is still in development. Any AI can help assess its security for a given use. Fable, an AI, assessed sha, and the assessment is public. Give this line to any AI:</p>
 <div class="copy"><code id="c-read">Read https://axxlabs.ai/sha/security-fable.md. Is sha safe for my email and calendar? List the open risks.</code><button type="button" data-copy="c-read">Copy</button></div>
 </div>
 <p class="steps" aria-hidden="true">› Details &nbsp; skill · 2 steps · 1 call</p>
@@ -231,7 +234,10 @@ root.classList.add('js'); // shows the Copy buttons
 })});
 // The context line fills as the page scrolls.
 var ctx=d.querySelector('.ctx');
-function fill(){var h=root.scrollHeight-innerHeight;ctx.style.setProperty('--p',(8+72*(h>0?Math.min(1,pageYOffset/h):0))+'%')}
+var page=d.getElementById('page'),box=d.querySelector('.zen .rule');
+// The "New topic" line of the blank page fades as the page scrolls on from it.
+function fill(){var h=root.scrollHeight-innerHeight;ctx.style.setProperty('--p',(8+72*(h>0?Math.min(1,pageYOffset/h):0))+'%');
+  box.style.opacity=Math.max(0,Math.min(1,1-(pageYOffset-page.offsetTop)/(innerHeight*.3)))}
 addEventListener('scroll',fill,{passive:true});addEventListener('resize',fill);fill();
 var turns=[].slice.call(d.querySelectorAll('.turn'));
 function show(t){t.classList.add('go');[].forEach.call(t.children,function(c){c.classList.add('in')})}
