@@ -8,7 +8,7 @@ The landing page for **sha, a self-hosted assistant**, published with GitHub Pag
   types each question and fades its answer in as it scrolls into view, fills the context line and runs the Copy
   buttons. With no script, or with reduced motion, the page is the whole chat as text. Nothing loads from a third
   party: no fonts, no libraries.
-  The "safe" answer links `security-fable.md`, which is not published yet: don't merge before that is decided.
+  The "safe" answer links `security-fable.md`: a placeholder until the assessment is published.
 - `install.md`: the page a person gives their coding agent to install sha (served as raw Markdown, `.nojekyll`).
   It holds the release key's public half; keep it the same as sha-local-llm's `deploy/release-signers`, and the
   fingerprint in the install line (`index.html`) and sha-local-llm's README the same as the everyday key's.
