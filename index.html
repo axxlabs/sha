@@ -39,12 +39,14 @@ a:hover{text-decoration-color:currentColor}
 .cue svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* What sha works with, with no words: each mark lights in turn, as if in use, and gets its ✓ */
-.does{list-style:none;margin:48px 0 0;padding:0;display:flex;justify-content:center;gap:28px;color:var(--muted)}
-.does li{display:flex;flex-direction:column;align-items:center;gap:10px}
-.does svg{width:26px;height:26px;fill:currentColor}
-.does svg.globe{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.does li::after{content:"\2713";font-size:13px;line-height:1;color:var(--faint)}
-@media (max-width:640px){.does{gap:22px}}
+/* Low in the first screen, over the scroll cue; on a very short window, under the tag line */
+.does{position:absolute;left:0;right:0;bottom:88px;list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:56px;color:var(--muted)}
+.does li{display:flex;flex-direction:column;align-items:center;gap:16px}
+.does svg{width:52px;height:52px;fill:currentColor}
+.does svg.globe{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.does li::after{content:"\2713";font-size:22px;line-height:1;color:var(--faint)}
+@media (max-width:640px){.does{gap:16px}.does svg{width:40px;height:40px}.does li{gap:12px}.does li::after{font-size:18px}}
+@media (max-height:620px){.does{position:static;margin-top:32px}}
 @keyframes use{0%{color:var(--line)}40%{color:var(--ink)}100%{color:var(--muted)}}
 @keyframes tick{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: no-preference){
