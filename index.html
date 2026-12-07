@@ -21,6 +21,7 @@
 @media (max-width:640px){:root{--base:17px;--lh:1.5;--block:20px}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
+#page{scroll-margin-top:-76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--base)/var(--lh) -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.01em;-webkit-text-size-adjust:100%}
 a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--line)}
 a:hover{text-decoration-color:currentColor}
@@ -60,17 +61,23 @@ a:hover{text-decoration-color:currentColor}
 .does li:nth-child(6) svg{animation-delay:3.8s}.does li:nth-child(6)::after{animation-delay:4.3s}
 }
 /* The app's header: the wordmark and two links */
-.top{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;gap:8px;padding:0 var(--gutter);background:var(--bg)}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;height:52px;display:flex;align-items:center;gap:16px;padding:0 var(--gutter);background:var(--bg)}
+/* With the script it waits out of sight, and out of reach of a click or the Tab key, until half the hero has gone by */
+.js .top{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.js .top.on{opacity:1;visibility:visible;transition:opacity .35s ease}
 .mark{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;text-decoration:none}
 .mark .dot{width:9px;height:9px}
-.top nav{margin-left:auto;display:flex;gap:4px}
-.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font-size:15px;color:var(--muted);text-decoration:none}
-.top nav a:hover{color:var(--ink)}
+/* The jump links: one row; on a phone it scrolls sideways, its ends fading */
+.top nav{margin-left:auto;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font-size:15px;color:var(--muted);text-decoration:none}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+@media (max-width:760px){.top{padding-right:0}.top nav{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 24px),transparent 100%);padding:0 16px 0 8px}}
 
 .col{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 
 /* The blank page: nothing, then the welcome line at its foot */
-.zen{min-height:calc(100vh - 52px);min-height:calc(100svh - 52px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:var(--block)}
+.zen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:var(--block)}
 .zen p{margin:0;color:var(--muted)}
 .zen b{font-weight:600}
 .zen .rule{margin-top:var(--block);border-top:1px solid var(--line);padding-top:12px}
@@ -153,7 +160,7 @@ footer p{margin:0 0 4px}
 <div id="page">
 <header class="top">
 <a class="mark" href="#" aria-label="sha, to the top"><span class="dot"></span>sha</a>
-<nav aria-label="Page"><a href="#install">Install</a><a href="https://github.com/axxlabs/sha-local-llm">Source</a></nav>
+<nav aria-label="Page"><a href="#what">What</a><a href="#private">Private</a><a href="#safe">Safe</a><a href="#computer">Computer</a><a href="#install">Install</a><a href="#follow">News</a><a href="https://github.com/axxlabs/sha-local-llm">Source</a></nav>
 </header>
 
 <main class="col">
@@ -271,8 +278,26 @@ function fill(){var h=root.scrollHeight-innerHeight;ctx.style.setProperty('--p',
 addEventListener('scroll',fill,{passive:true});addEventListener('resize',fill);fill();
 var turns=[].slice.call(d.querySelectorAll('.turn'));
 function show(t){t.classList.add('go');[].forEach.call(t.children,function(c){c.classList.add('in')})}
+var still=!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The bar: in sight once half the hero has gone by (always, with reduced motion); the link of the section on screen is marked.
+var bar=d.querySelector('.top'),nav=bar.querySelector('nav'),hero=d.querySelector('.hero'),links={},now=null;
+[].forEach.call(nav.querySelectorAll('a[href^="#"]'),function(a){
+  var t=d.getElementById(a.getAttribute('href').slice(1));if(!t)return;links[t.id]=a;
+  a.addEventListener('click',function(){show(t)}); // a jump lands on a whole answer, never on a blank
+});
+function where(){
+  bar.classList.toggle('on',still||pageYOffset>hero.offsetHeight/2);
+  var id=null;turns.forEach(function(t){if(t.querySelector('.me').getBoundingClientRect().top<innerHeight*.6)id=t.id});
+  if(id===now)return;
+  if(now&&links[now])links[now].removeAttribute('aria-current');
+  now=id;var a=id&&links[id];if(!a)return;
+  a.setAttribute('aria-current','true');
+  nav.scrollLeft=a.offsetLeft-nav.offsetLeft-(nav.clientWidth-a.offsetWidth)/2; // keeps it in the phone's row
+}
+addEventListener('scroll',where,{passive:true});addEventListener('resize',where);where();
+var first=location.hash&&d.getElementById(location.hash.slice(1));if(first&&first.classList.contains('turn'))show(first);
 // Reduced motion, or no IntersectionObserver: the whole chat, at once.
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){turns.forEach(show);return}
+if(still){turns.forEach(show);return}
 function play(t){
   if(t.classList.contains('go'))return;
   var q=t.querySelector('.me'),text=q.textContent,rest=[].filter.call(t.children,function(c){return c!==q}),i=0;
