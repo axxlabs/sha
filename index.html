@@ -88,7 +88,7 @@ a:hover{text-decoration-color:currentColor}
 .turn > .act + .act{margin-top:0}
 .turn > .act + :not(.act){margin-top:8px}
 .turn > .sha + .steps{margin-top:12px}
-.say{margin:0;text-align:center;font-size:15px;font-style:italic;color:var(--muted)}
+.say{margin:0 0 var(--block);text-align:center;text-wrap:balance;font-size:clamp(30px,7vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .me{align-self:flex-end;max-width:85%;margin:0;padding:8px 16px;border-radius:22px;background:var(--soft);font:inherit;font-weight:400;overflow-wrap:anywhere}
 .act{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:8px;margin:0;font-size:15px;line-height:24px;color:var(--muted)}
 .act .tick{text-align:center;font-size:13px;color:var(--faint)}
@@ -136,6 +136,7 @@ footer p{margin:0 0 4px}
 .js .turn:not(.go) > *{visibility:hidden}
 .js .turn > :not(.me){opacity:0;transition:opacity .35s ease}
 .js .turn > .in{opacity:1}
+.js .turn > .say{visibility:visible;opacity:1}
 .js .me.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-0.12em;background:var(--muted)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
