@@ -88,7 +88,9 @@ a:hover{text-decoration-color:currentColor}
 .turn > .act + .act{margin-top:0}
 .turn > .act + :not(.act){margin-top:8px}
 .turn > .sha + .steps{margin-top:12px}
-.say{margin:0 0 var(--block);text-align:center;text-wrap:balance;font-size:clamp(30px,7vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.turn > .say + *{margin-top:28vh}
+.zen + .turn{padding-top:calc(28vh - var(--block))}
+.say{margin:0;text-align:center;text-wrap:balance;font-size:clamp(30px,7vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .me{align-self:flex-end;max-width:85%;margin:0;padding:8px 16px;border-radius:22px;background:var(--soft);font:inherit;font-weight:400;overflow-wrap:anywhere}
 .act{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:8px;margin:0;font-size:15px;line-height:24px;color:var(--muted)}
 .act .tick{text-align:center;font-size:13px;color:var(--faint)}
