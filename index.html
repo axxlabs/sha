@@ -130,9 +130,7 @@ footer{margin-top:28vh;border-top:1px solid var(--line);padding:var(--block) 0 4
 footer p{margin:0 0 4px}
 
 /* The context line: 2 px at the bottom edge; it fills as the page scrolls */
-.ctx{position:fixed;left:0;right:0;bottom:2px;height:2px;background:var(--fill);z-index:4}
-.ctx div{display:flex;height:100%;width:var(--p,8%)}
-.ctx i{display:block;height:100%}
+.ctx{position:fixed;left:50%;bottom:2px;width:120px;height:2px;margin-left:-60px;border-radius:1px;z-index:4;background:linear-gradient(90deg,#E5484D,#E8A33D,#E9D54B,#3FA36B,#4C8BD8,#9B6BD3,#E5484D) var(--p,0%) 0/300% 100%}
 
 /* With the script: each turn waits, its question is typed, then the rest fades in. Nothing moves in the layout. */
 .js .turn:not(.go) > *{visibility:hidden}
@@ -266,7 +264,7 @@ footer p{margin:0 0 4px}
 </main>
 </div>
 
-<div class="ctx" aria-hidden="true"><div><i style="width:24%;background:#8E8A82"></i><i style="width:18%;background:#C2BCB1"></i><i style="width:16%;background:#E8A33D"></i><i style="width:29%;background:#4C8BD8"></i><i style="width:5%;background:#9B6BD3"></i><i style="width:8%;background:#3FA36B"></i></div></div>
+<div class="ctx" aria-hidden="true"></div>
 
 <script>
 /* No library, nothing from a different site. Without this script the page is the whole chat, as text. */
@@ -277,11 +275,10 @@ root.classList.add('js'); // shows the Copy buttons
   var t=d.getElementById(b.getAttribute('data-copy')).textContent;
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)});
 })});
-// The context line fills as the page scrolls.
 var ctx=d.querySelector('.ctx');
 var page=d.getElementById('page'),box=d.querySelector('.zen .rule');
 // The "New topic" line of the blank page fades as the page scrolls on from it.
-function fill(){var h=root.scrollHeight-innerHeight;ctx.style.setProperty('--p',(8+72*(h>0?Math.min(1,pageYOffset/h):0))+'%');
+function fill(){var h=root.scrollHeight-innerHeight;ctx.style.setProperty('--p',(100*(h>0?Math.min(1,pageYOffset/h):0))+'%');
   box.style.opacity=Math.max(0,Math.min(1,1-(pageYOffset-page.offsetTop)/(innerHeight*.3)))}
 addEventListener('scroll',fill,{passive:true});addEventListener('resize',fill);fill();
 var turns=[].slice.call(d.querySelectorAll('.turn'));
