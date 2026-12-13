@@ -130,7 +130,7 @@ footer{margin-top:28vh;border-top:1px solid var(--line);padding:var(--block) 0 4
 footer p{margin:0 0 4px}
 
 /* The context line: 2 px at the bottom edge; it fills as the page scrolls */
-.ctx{position:fixed;left:50%;bottom:2px;width:120px;height:2px;margin-left:-60px;border-radius:1px;z-index:4;background:linear-gradient(90deg,#E5484D,#E8A33D,#E9D54B,#3FA36B,#4C8BD8,#9B6BD3,#E5484D) var(--p,0%) 0/300% 100%}
+.ctx{position:fixed;left:50%;bottom:2px;width:min(var(--col),calc(100% - 2 * var(--gutter)));height:2px;transform:translateX(-50%);z-index:4;-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);background:linear-gradient(90deg,#E5484D,#E8A33D,#E9D54B,#3FA36B,#4C8BD8,#9B6BD3,#E5484D) var(--p,0%) 0/300% 100%}
 
 /* With the script: each turn waits, its question is typed, then the rest fades in. Nothing moves in the layout. */
 .js .turn:not(.go) > *{visibility:hidden}
