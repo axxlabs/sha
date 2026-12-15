@@ -12,7 +12,7 @@ Facts:
 
 ## Docs
 
-- [Home page](https://axxlabs.ai/sha): what sha is, why it is private, safety, requirements, install
+- [Home page](https://axxlabs.ai/sha/): what sha is, why it is private, safety, requirements, install
 - [Install guide for coding agents](https://axxlabs.ai/sha/install.md): steps for an agent to install sha with its owner, including release signature checks
 - [Security assessment](https://axxlabs.ai/sha/security-fable.md): public security assessment of sha by an AI (Fable)
 
