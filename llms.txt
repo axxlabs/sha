@@ -1,0 +1,23 @@
+# sha
+
+> sha is a private personal assistant that runs on a computer at home, not in a data centre. It reads email, keeps a calendar, searches and browses the web, and remembers things, for one person: its owner. Local, self-hosted, source-available, end-to-end encrypted. Built by one engineer in the UK (Axxlabs).
+
+Facts:
+- The model, memories, tokens and history stay on the owner's computer.
+- Each action that sends data out of the computer stops at an approval card that only a person can answer. Code enforces this, not the model.
+- The app (phone or laptop) and the computer encrypt each message (X25519 + ML-KEM-768, Double Ratchet, ChaCha20-Poly1305). The gateway between them cannot read messages and keeps none; it sees that a device connects, and when.
+- Runs on Linux with a 12 GB NVIDIA graphics card and 16 GB of RAM.
+- Free for personal use. Commercial use needs a licence (hello@axxlabs.ai).
+- Still in development. A local model is slower and less capable than a cloud one.
+
+## Docs
+
+- [Home page](https://axxlabs.ai/sha): what sha is, why it is private, safety, requirements, install
+- [Install guide for coding agents](https://axxlabs.ai/sha/install.md): steps for an agent to install sha with its owner, including release signature checks
+- [Security assessment](https://axxlabs.ai/sha/security-fable.md): public security assessment of sha by an AI (Fable)
+
+## Source
+
+- [sha-local-llm](https://github.com/axxlabs/sha-local-llm): runs on the owner's computer
+- [sha-app](https://github.com/axxlabs/sha-app): the phone and laptop app
+- [sha-gateway](https://github.com/axxlabs/sha-gateway): relays encrypted messages, keeps nothing
