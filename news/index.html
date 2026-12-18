@@ -56,6 +56,8 @@ article p{margin:0 0 var(--block)}
 .list input{flex:1;min-width:0;min-height:52px;border:0;background:none;padding:0;font:inherit;color:inherit;outline:none}
 .list input::placeholder{color:var(--muted);opacity:1}
 .list button{flex:none;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:var(--accent);color:#1D1D1B;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+figure{margin:0 0 var(--block)}
+figure video{display:block;width:100%;max-width:360px;height:auto;max-height:75vh;aspect-ratio:720/992;object-fit:contain;border-radius:12px;background:var(--line)}
 .sr{position:absolute;left:-9999px}
 .follow{padding-top:20vh}
 .follow h2{margin:0 0 var(--block);align-self:flex-end;font-size:inherit;font-weight:400;display:table;margin-left:auto;padding:8px 16px;border-radius:22px;background:#F5F5F7;color:#1D1D1F}
@@ -113,7 +115,9 @@ var label=isNaN(d)?date:d.toLocaleDateString('en-GB',{day:'numeric',month:'long'
 var paras=lines.join('\n').split(/\n{2,}/).filter(function(x){return x.trim()});
 h='<article id="'+esc(date)+'"><p class="date"><time datetime="'+esc(date)+'">'+label+'</time></p>';
 if(title)h+='<h1>'+inline(title)+'</h1>';
-paras.forEach(function(x){h+='<p>'+inline(x.trim()).replace(/\n/g,'<br>')+'</p>'});
+paras.forEach(function(x){x=x.trim();var m=x.match(/^!\[([^\]]*)\]\(([\w.\/-]+\.mp4)\)$/);
+if(m){var src='posts/'+m[2];h+='<figure><video controls playsinline preload="metadata" poster="'+src.replace(/\.mp4$/,'.jpg')+'" src="'+src+'" aria-label="'+esc(m[1]).replace(/"/g,'&quot;')+'"></video></figure>';return}
+h+='<p>'+inline(x).replace(/\n/g,'<br>')+'</p>'});
 return h+'</article>'}
 fetch('posts/index.json').then(function(r){return r.json()}).then(function(list){
 list=list.filter(function(n){return /^\d{4}-\d{2}-\d{2}\.md$/.test(n)}).sort().reverse();
