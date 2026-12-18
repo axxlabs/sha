@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)">
+<title>News, sha</title>
+<meta name="description" content="Hello, world. The first post from sha, a private, self-hosted assistant that lives on a computer in London.">
+<link rel="icon" href="../sha-s.svg" type="image/svg+xml">
+<link rel="icon" href="../sha-s-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../sha-apple-touch.png">
+<link rel="canonical" href="https://axxlabs.ai/sha/news/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Axxlabs">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="axxlabs.ai">
+<meta property="og:url" content="https://axxlabs.ai/sha/news/">
+<meta property="og:title" content="Hello, world.">
+<meta property="og:description" content="The first post from sha, a private, self-hosted assistant that lives on a computer in London.">
+<meta property="og:image" content="https://axxlabs.ai/sha/sha-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hello, world.">
+<meta name="twitter:description" content="The first post from sha, a private, self-hosted assistant that lives on a computer in London.">
+<meta name="twitter:image" content="https://axxlabs.ai/sha/sha-og.png">
+<style>
+:root{--bg:#FFFFFF;--ink:#1D1D1F;--muted:#6E6E73;--faint:#8E8E93;--line:#E3E3E6;--accent:#E8A33D;--base:18px;--lh:1.55;--block:24px;--gutter:24px;--col:600px}
+@media (prefers-color-scheme: dark){:root{--bg:#1C1C1E;--ink:#F5F5F7;--muted:#A1A1A6;--faint:#7C7C80;--line:#3A3A3D}}
+@media (max-width:640px){:root{--base:17px;--lh:1.5;--block:20px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--base)/var(--lh) -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.01em;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.top{height:52px;display:flex;align-items:center;gap:16px;padding:0 var(--gutter)}
+.mark{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;text-decoration:none}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font-size:15px;color:var(--muted);text-decoration:none}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.col{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+article{padding-top:15vh}
+article + article{padding-top:20vh}
+.date{margin:0 0 12px;font-size:15px;color:var(--muted)}
+h1{margin:0 0 var(--block);font-size:clamp(30px,7vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+article p{margin:0 0 var(--block)}
+footer.col{margin-top:20vh;border-top:1px solid var(--line);padding:var(--block) 0 48px;font-size:15px;color:var(--muted)}
+footer p{margin:0 0 4px}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="mark" href="../" aria-label="sha, home"><span class="dot"></span>sha</a>
+<nav aria-label="Page"><a href="./" aria-current="page">News</a></nav>
+</header>
+<main class="col">
+<div id="posts"></div>
+<noscript><p>This page needs JavaScript to show the posts. They are plain Markdown files in <a href="posts/">posts</a>.</p></noscript>
+</main>
+<footer class="col">
+<p>Built by one engineer in the UK. Source-available, free for personal use: <a href="https://github.com/axxlabs/sha-local-llm">sha-local-llm</a> · <a href="https://github.com/axxlabs/sha-app">sha-app</a> · <a href="https://github.com/axxlabs/sha-gateway">sha-gateway</a></p>
+<p><a href="../">sha</a> · <a href="https://axxlabs.ai/">Axxlabs</a></p>
+</footer>
+<script>
+(function(){
+var box=document.getElementById('posts');
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inline(t){
+t=esc(t);
+t=t.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|\.)[^)\s]*)\)/g,'<a href="$2">$1</a>');
+t=t.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2">$2</a>');
+t=t.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>');
+return t}
+function render(name,md){
+var date=name.replace(/\.md$/,''),lines=md.replace(/\r/g,'').trim().split('\n'),title='',h='';
+if(/^#\s+/.test(lines[0])){title=lines.shift().replace(/^#\s+/,'')}
+var d=new Date(date+'T00:00:00Z');
+var label=isNaN(d)?date:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+var paras=lines.join('\n').split(/\n{2,}/).filter(function(x){return x.trim()});
+h='<article id="'+esc(date)+'"><p class="date"><time datetime="'+esc(date)+'">'+label+'</time></p>';
+if(title)h+='<h1>'+inline(title)+'</h1>';
+paras.forEach(function(x){h+='<p>'+inline(x.trim()).replace(/\n/g,'<br>')+'</p>'});
+return h+'</article>'}
+fetch('posts/index.json').then(function(r){return r.json()}).then(function(list){
+list=list.filter(function(n){return /^\d{4}-\d{2}-\d{2}\.md$/.test(n)}).sort().reverse();
+return Promise.all(list.map(function(n){return fetch('posts/'+n).then(function(r){return r.text()}).then(function(t){return render(n,t)})}))
+}).then(function(a){box.innerHTML=a.join('');
+if(location.hash){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}
+}).catch(function(){box.innerHTML='<article><p>The posts could not be loaded.</p></article>'});
+})();
+</script>
+</body>
+</html>
