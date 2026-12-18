@@ -80,6 +80,16 @@ a:hover{text-decoration-color:currentColor}
 .does li:nth-child(5) svg{animation-delay:3.2s}.does li:nth-child(5)::after{animation-delay:3.7s}
 .does li:nth-child(6) svg{animation-delay:3.8s}.does li:nth-child(6)::after{animation-delay:4.3s}
 }
+/* The news bar: the mailing list at the top of the first screen; the header takes its place once the hero is half gone */
+.news{display:none}
+.js .news{position:fixed;top:0;left:0;right:0;z-index:6;height:52px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 var(--gutter);background:var(--bg);border-bottom:1px solid var(--line);transition:opacity .35s ease,visibility 0s}
+.js .news.off{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.news span{font-size:15px;color:var(--muted);white-space:nowrap}
+.news form{display:flex;align-items:center;gap:4px;width:min(340px,100%);height:40px;padding:0 4px 0 16px;border:1px solid var(--line);border-radius:20px}
+.news input{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;font:inherit;font-size:16px;color:inherit;outline:none}
+.news input::placeholder{color:var(--muted);opacity:1}
+.news button{flex:none;height:32px;padding:0 16px;border:0;border-radius:16px;background:var(--accent);color:var(--on-accent);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+@media (max-width:560px){.news span{display:none}}
 /* The app's header: the wordmark and two links */
 .top{position:fixed;top:0;left:0;right:0;z-index:5;height:52px;display:flex;align-items:center;gap:16px;padding:0 var(--gutter);background:var(--bg)}
 /* With the script it waits out of sight, and out of reach of a click or the Tab key, until half the hero has gone by */
@@ -179,6 +189,14 @@ footer p{margin:0 0 4px}
 <a class="cue" href="#page" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
+<div class="news" id="news">
+<span>News by email</span>
+<form method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfbYyqsED1KgyktzNoB3UHLqJwXh7QOVyaqrN3uEvo2fcJemQ/formResponse">
+<label class="sr" for="email-top">Email address</label>
+<input id="email-top" name="entry.929072991" type="email" required autocomplete="email" placeholder="Email address">
+<button type="submit">Join</button>
+</form>
+</div>
 <div id="page">
 <header class="top">
 <a class="mark" href="#" aria-label="sha, to the top"><span class="dot"></span>sha</a>
@@ -312,6 +330,7 @@ var bar=d.querySelector('.top'),nav=bar.querySelector('nav'),hero=d.querySelecto
 });
 function where(){
   bar.classList.toggle('on',still||pageYOffset>hero.offsetHeight/2);
+  var nw=d.getElementById('news');if(nw)nw.classList.toggle('off',pageYOffset>hero.offsetHeight/2);
   var id=null;turns.forEach(function(t){if(t.querySelector('.me').getBoundingClientRect().top<innerHeight*.6)id=t.id});
   if(id===now)return;
   if(now&&links[now])links[now].removeAttribute('aria-current');
