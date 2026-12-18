@@ -107,17 +107,12 @@ a:hover{text-decoration-color:currentColor}
 .col{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 
 /* The blank page: nothing, then the welcome line at its foot */
-.zen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:var(--block) 0}
-.zen .shots{width:100vw;margin-left:calc(50% - 50vw);display:flex;justify-content:safe center;gap:16px;padding:0 24px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.zen .shots img{flex:none;width:min(180px,44vw,calc((100svh - 160px) * .448));height:auto;scroll-snap-align:center;border:1px solid var(--line);border-radius:16px;background:#fff}
-
-/* One question and its answer */
-.turn{display:flex;flex-direction:column;padding-top:28vh}
-.turn > :not(:first-child){margin-top:var(--block)}
-.turn > .act + .act{margin-top:0}
-.turn > .act + :not(.act){margin-top:8px}
-.turn > .sha + .steps{margin-top:12px}
-.turn > .say + *{margin-top:28vh}
+.zen{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:60px 0 32px}
+.zen .shots{flex:none;--h:calc(100vh - 92px);--h:calc(100svh - 92px);width:100vw;height:var(--h);margin-left:calc(50% - 50vw);display:flex;align-items:center;gap:20px;padding:0 calc(50vw - var(--h) * .224);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.zen .shots::-webkit-scrollbar{display:none}
+.zen .shots img{flex:none;height:100%;width:auto;aspect-ratio:480/1071;scroll-snap-align:center;scroll-snap-stop:always;border:1px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;transform:scale(var(--s,1));opacity:var(--o,1);will-change:transform,opacity}
+.zen .shots:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+@media (prefers-reduced-motion: reduce){.zen .shots{scroll-behavior:auto}.zen .shots img{transform:none;opacity:1}}
 .zen + .turn{padding-top:calc(28vh - var(--block))}
 .say{margin:0;text-align:center;text-wrap:balance;font-size:clamp(30px,7vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .me{align-self:flex-end;max-width:85%;margin:0;padding:8px 16px;border-radius:22px;background:var(--soft);font:inherit;font-weight:400;overflow-wrap:anywhere}
@@ -205,7 +200,7 @@ footer p{margin:0 0 4px}
 <main class="col">
 
 <section class="zen" aria-label="The app">
-<div class="shots"><img src="img/app-welcome.webp" width="480" height="1071" loading="lazy" decoding="async" alt="The app, empty: sha says hello"><img src="img/app-topics.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Topics, one of them on a schedule"><img src="img/app-answer.webp" width="480" height="1071" loading="lazy" decoding="async" alt="An answer, with the steps sha took"><img src="img/browser.webp" width="480" height="1071" loading="lazy" decoding="async" alt="sha's browser, watched from the app"><img src="img/computer.webp" width="480" height="1071" loading="lazy" decoding="async" alt="The computer's load, memory and model, in the app"><img src="img/encrypted.webp" width="480" height="1071" loading="lazy" decoding="async" alt="The app, connected through the gateway to a computer: end-to-end encrypted"></div>
+<div class="shots" tabindex="0" role="region" aria-label="Screenshots of the app"><img src="img/app-welcome.webp" width="640" height="1428" decoding="async" alt="The app, empty: sha says hello"><img src="img/app-topics.webp" width="640" height="1428" decoding="async" alt="Topics, one of them on a schedule"><img src="img/app-answer.webp" width="640" height="1428" decoding="async" alt="An answer, with the steps sha took"><img src="img/browser.webp" width="640" height="1428" decoding="async" alt="sha's browser, watched from the app"><img src="img/computer.webp" width="640" height="1428" decoding="async" alt="The computer's load, memory and model, in the app"><img src="img/encrypted.webp" width="640" height="1428" decoding="async" alt="The app, connected through the gateway to a computer: end-to-end encrypted"></div>
 </section>
 
 <section class="turn" id="what">
@@ -362,5 +357,20 @@ turns.forEach(function(t){io.observe(t.querySelector('.me'))});
 })();
 </script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f7fbf0c60dd43839e3d72604f7d805e"}'></script>
+<script>
+(function(){
+var box=document.querySelector('.zen .shots');if(!box)return;
+var imgs=[].slice.call(box.children),still=matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0;
+function mid(i){return i.offsetLeft+i.offsetWidth/2}
+function paint(){raf=0;var c=box.scrollLeft+box.clientWidth/2;
+imgs.forEach(function(i){var d=Math.min(1,Math.abs(mid(i)-c)/(i.offsetWidth+20));
+i.style.setProperty('--s',(1-d*.14).toFixed(3));i.style.setProperty('--o',(1-d*.55).toFixed(3))})}
+function go(i){box.scrollTo({left:mid(i)-box.clientWidth/2,behavior:still?'auto':'smooth'})}
+function cur(){var c=box.scrollLeft+box.clientWidth/2,b=0;imgs.forEach(function(i,n){if(Math.abs(mid(i)-c)<Math.abs(mid(imgs[b])-c))b=n});return b}
+if(!still){box.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(paint)},{passive:true});addEventListener('resize',paint);paint()}
+imgs.forEach(function(i){i.addEventListener('click',function(){go(i)})});
+box.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();go(imgs[Math.max(0,Math.min(imgs.length-1,cur()+k))])});
+})();
+</script>
 </body>
 </html>
