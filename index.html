@@ -113,6 +113,13 @@ a:hover{text-decoration-color:currentColor}
 .zen .shots img{flex:none;height:100%;width:auto;aspect-ratio:480/1071;scroll-snap-align:center;scroll-snap-stop:always;border:1px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;transform:scale(var(--s,1));opacity:var(--o,1);will-change:transform,opacity}
 .zen .shots:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 @media (prefers-reduced-motion: reduce){.zen .shots{scroll-behavior:auto}.zen .shots img{transform:none;opacity:1}}
+/* One question and its answer */
+.turn{display:flex;flex-direction:column;padding-top:28vh}
+.turn > :not(:first-child){margin-top:var(--block)}
+.turn > .act + .act{margin-top:0}
+.turn > .act + :not(.act){margin-top:8px}
+.turn > .sha + .steps{margin-top:12px}
+.turn > .say + *{margin-top:28vh}
 .zen + .turn{padding-top:calc(28vh - var(--block))}
 .say{margin:0;text-align:center;text-wrap:balance;font-size:clamp(30px,7vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .me{align-self:flex-end;max-width:85%;margin:0;padding:8px 16px;border-radius:22px;background:var(--soft);font:inherit;font-weight:400;overflow-wrap:anywhere}
