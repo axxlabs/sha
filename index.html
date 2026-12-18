@@ -50,23 +50,18 @@ a:hover{text-decoration-color:currentColor}
 
 /* The hero: the wordmark, alone */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
-.hero{padding-bottom:calc(24px + 28svh + 110px)}
-.peek{position:absolute;left:0;right:0;bottom:0;height:28svh;display:flex;justify-content:center;align-items:flex-start;gap:16px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
-.peek img{flex:none;width:min(28vw,210px);height:auto;margin-top:28px;border:1px solid var(--line);border-radius:16px 16px 0 0;background:#fff}
-.peek img:nth-child(2){margin-top:0}
-@media (max-height:700px){.peek{display:none}.hero{padding-bottom:24px}.does{bottom:88px}.cue{display:flex}}
 .logo{margin:0;font-size:clamp(72px,18vw,144px);font-weight:700;letter-spacing:-0.04em;line-height:1}
 /* The accent dot sits over the a, as an accent mark */
 .logo .a{position:relative;display:inline-block}
 .logo .a::after{content:"";position:absolute;left:50%;top:-.03em;width:.19em;height:.19em;margin-left:-.095em;border-radius:50%;background:var(--accent)}
 .hash{margin:0;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:var(--faint)}
 .tag{margin:8px 0 0;color:var(--muted)}
-.cue{display:none;position:absolute;bottom:24px;left:50%;width:44px;height:44px;margin-left:-22px;display:flex;align-items:center;justify-content:center;color:var(--faint)}
+.cue{position:absolute;bottom:24px;left:50%;width:44px;height:44px;margin-left:-22px;display:flex;align-items:center;justify-content:center;color:var(--faint)}
 .cue svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* What sha works with, with no words: each mark lights in turn, as if in use, and gets its ✓ */
 /* Low in the first screen, over the scroll cue; on a very short window, under the tag line */
-.does{position:absolute;left:0;right:0;bottom:calc(28svh + 16px);list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:56px;color:var(--muted)}
+.does{position:absolute;left:0;right:0;bottom:88px;list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:56px;color:var(--muted)}
 .does li{display:flex;flex-direction:column;align-items:center;gap:16px}
 .does svg{width:52px;height:52px;fill:currentColor}
 .does svg.globe{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
@@ -112,10 +107,9 @@ a:hover{text-decoration-color:currentColor}
 .col{max-width:calc(var(--col) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 
 /* The blank page: nothing, then the welcome line at its foot */
-.zen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:var(--block)}
-.zen p{margin:0;color:var(--muted)}
-.zen b{font-weight:600}
-.zen .rule{margin-top:var(--block);border-top:1px solid var(--line);padding-top:12px}
+.zen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:var(--block) 0}
+.zen .shots{width:100vw;margin-left:calc(50% - 50vw);display:flex;justify-content:safe center;gap:16px;padding:0 24px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.zen .shots img{flex:none;width:min(180px,44vw,calc((100svh - 160px) * .448));height:auto;scroll-snap-align:center;border:1px solid var(--line);border-radius:16px;background:#fff}
 
 /* One question and its answer */
 .turn{display:flex;flex-direction:column;padding-top:28vh}
@@ -191,11 +185,6 @@ footer p{margin:0 0 4px}
 <li><svg viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></li>
 <li><svg viewBox="0 0 24 24" role="img" aria-label="Amazon"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></svg></li>
 </ul>
-<div class="peek" aria-hidden="true">
-<img src="img/browser.webp" width="480" height="1071" alt="">
-<img src="img/app-answer.webp" width="480" height="1071" alt="">
-<img src="img/computer.webp" width="480" height="1071" alt="">
-</div>
 <a class="cue" href="#page" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
@@ -215,9 +204,8 @@ footer p{margin:0 0 4px}
 
 <main class="col">
 
-<section class="zen" aria-label="A blank page">
-<p>Hi! I'm <b>sha</b>, a private personal assistant. I run on a computer at home. Ask me anything.</p>
-<p class="rule" aria-hidden="true">New topic</p>
+<section class="zen" aria-label="The app">
+<div class="shots"><img src="img/app-welcome.webp" width="480" height="1071" loading="lazy" decoding="async" alt="The app, empty: sha says hello"><img src="img/app-topics.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Topics, one of them on a schedule"><img src="img/app-answer.webp" width="480" height="1071" loading="lazy" decoding="async" alt="An answer, with the steps sha took"><img src="img/browser.webp" width="480" height="1071" loading="lazy" decoding="async" alt="sha's browser, watched from the app"><img src="img/computer.webp" width="480" height="1071" loading="lazy" decoding="async" alt="The computer's load, memory and model, in the app"><img src="img/encrypted.webp" width="480" height="1071" loading="lazy" decoding="async" alt="The app, connected through the gateway to a computer: end-to-end encrypted"></div>
 </section>
 
 <section class="turn" id="what">
@@ -327,7 +315,7 @@ var ctx=d.querySelector('.ctx');
 var page=d.getElementById('page'),box=d.querySelector('.zen .rule');
 // The "New topic" line of the blank page fades as the page scrolls on from it.
 function fill(){var h=root.scrollHeight-innerHeight;ctx.style.setProperty('--p',(100*(h>0?Math.min(1,pageYOffset/h):0))+'%');
-  box.style.opacity=Math.max(0,Math.min(1,1-(pageYOffset-page.offsetTop)/(innerHeight*.3)))}
+  if(box)box.style.opacity=Math.max(0,Math.min(1,1-(pageYOffset-page.offsetTop)/(innerHeight*.3)))}
 addEventListener('scroll',fill,{passive:true});addEventListener('resize',fill);fill();
 var turns=[].slice.call(d.querySelectorAll('.turn'));
 function show(t){t.classList.add('go');[].forEach.call(t.children,function(c){c.classList.add('in')})}
