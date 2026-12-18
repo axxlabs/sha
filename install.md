@@ -13,10 +13,22 @@ For a coding agent installing sha on this computer, with its owner. Without a sh
 - `ssh-keygen`, `setfacl`, `git`, `curl` installed.
 - If another sha install already uses the GPU (`nvidia-smi`), use `--device cpu` at `sha init`.
 
-## 2. Get the newest release
+## 2. Get the release
+
+Ask the person which updates they want: **default** (as they come, sometimes several a day) or **stable** (about
+once a week).
+
+Default, the newest release:
 
 ```sh
 curl -fsSL https://api.github.com/repos/axxlabs/sha-local-llm/releases/latest
+```
+
+Stable, the release its gateway runs (`version`: `release N`), not the newest:
+
+```sh
+curl -fsS https://stable.gateway.sha.axxlabs.ai/.well-known/sha-gateway.json
+curl -fsSL https://api.github.com/repos/axxlabs/sha-local-llm/releases/tags/release-N
 ```
 
 No `release-N` tag: there's no release yet; stop. Lowest release allowed: **4**; older: stop. Otherwise download its `manifest.json`, `manifest.json.sig` and
@@ -56,7 +68,10 @@ Follow its `AGENTS.md`, "Setting up sha for a user". Where it differs from this 
 - **Gateway:** offer the Axxlabs one (default) or their own. Say why ours is safe: end-to-end encrypted, it can't
   read anything they send and keeps nothing; it only sees that a device connects, when, and message sizes. Name
   no price: none is decided.
+- **Stable:** add `--gateway wss://stable.gateway.sha.axxlabs.ai/v1/tunnel --app https://stable.app.sha.axxlabs.ai`
+  to `sha init`.
 - **Gateway fingerprint:** show this beside what `sha init` prints; the person compares, not you. Mismatch: stop.
+  Stable: `_sha-gateway-stable.axxlabs.ai`.
   ```sh
   curl -fsS -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?type=TXT&name=_sha-gateway.axxlabs.ai'
   ```
