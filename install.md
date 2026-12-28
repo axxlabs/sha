@@ -8,6 +8,11 @@ For a coding agent installing sha on this computer, with its owner. Without a sh
 
 ## 1. Before anything
 
+- Linux, an NVIDIA graphics card with 12 GB of VRAM or more, 16 GB of RAM, 3 GB of disk for the model. Step 4 checks
+  it (`sha preflight`).
+- The person needs a [Privatemode](https://www.privatemode.ai) API key: the assistant and the web agents use a model
+  there, and a small model on this computer reads the pages, the email and the files. Ask them to get one now; they
+  add it in the app after pairing. Never ask for the key and never type it.
 - `command -v uv` must be in `/usr/bin` or `/usr/local/bin` (sha runs as its own user). If not: Fedora
   `sudo dnf install uv`; elsewhere uv's installer with `UV_INSTALL_DIR=/usr/local/bin`.
 - `ssh-keygen`, `setfacl`, `git`, `curl` installed.
@@ -68,6 +73,8 @@ Follow its `AGENTS.md`, "Setting up sha for a user". Where it differs from this 
 - **Gateway:** offer the Axxlabs one (default) or their own. Say why ours is safe: end-to-end encrypted, it can't
   read anything they send and keeps nothing; it only sees that a device connects, when, and message sizes. Name
   no price: none is decided.
+- **Privatemode:** say what leaves the computer: each request and what the local model passes on. Privatemode runs
+  its model inside encrypted hardware in the EU; neither Privatemode nor its host can read a request.
 - **Stable:** add `--gateway wss://stable.gateway.sha.axxlabs.ai/v1/tunnel --app https://stable.app.sha.axxlabs.ai`
   to `sha init`.
 - **Gateway fingerprint:** show this beside what `sha init` prints; the person compares, not you. Mismatch: stop.
