@@ -1,14 +1,17 @@
 # sha
 
-> sha is a private personal assistant that runs on a computer at home, not in a data centre. It reads email, keeps a calendar, searches and browses the web, and remembers things, for one person: its owner. Local, self-hosted, source-available, end-to-end encrypted. Built by one engineer in the UK (Axxlabs).
+> sha is a private personal assistant that runs on a computer at home. It reads email, keeps a calendar, searches and browses the web, and remembers things, for one person: its owner. Self-hosted, source-available, end-to-end encrypted. Built by one engineer in the UK (Axxlabs).
 
 Facts:
-- The model, memories, tokens and history stay on the owner's computer.
+- Memories, tokens and history stay on the owner's computer.
+- Three layers: the assistant plans and answers, web agents browse for it, and the reader, a small model on the owner's computer, reads pages, email and files and passes on only what the task needs.
+- The assistant and the web agents use a model at Privatemode (privatemode.ai), a privacy-first LLM provider: the model runs inside encrypted hardware in the EU, neither Privatemode nor its host can read a request, and it stores none and trains on none.
+- What leaves the computer: each request and what the reader passes on.
 - Each action that sends data out of the computer stops at an approval card that only a person can answer. Code enforces this, not the model.
 - The app (phone or laptop) and the computer encrypt each message (X25519 + ML-KEM-768, Double Ratchet, ChaCha20-Poly1305). The gateway between them cannot read messages and keeps none; it sees that a device connects, and when.
 - Runs on Linux with a 12 GB NVIDIA graphics card and 16 GB of RAM.
 - Free for personal use. Commercial use needs a licence (hello@axxlabs.ai).
-- Still in development. A local model is slower and less capable than a cloud one.
+- Still in development.
 
 ## Docs
 

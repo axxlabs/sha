@@ -215,9 +215,10 @@ footer p{margin:0 0 4px}
 <h2 class="me">What is sha?</h2>
 <p class="act"><span class="tick" aria-hidden="true">✓</span><span>Read skill about-sha.md</span></p>
 <div class="sha">
-<p>A personal assistant that runs on a computer at home, not in a data centre.</p>
+<p>A personal assistant that runs on a computer at home.</p>
 <p>It reads email, keeps the calendar, searches and browses the web, and remembers things. The app, on a phone or a laptop, is the way to talk to it.</p>
-<p>A model at home is slower and less capable than a cloud one. It is also private.</p>
+<p>It has three layers. The assistant plans and answers. Web agents browse for it. The reader, a small model on the computer, reads the pages, the email and the files, and passes on only what the task needs.</p>
+<p>The assistant and the web agents use a model at <a href="https://www.privatemode.ai/">Privatemode</a>. The reader never leaves home.</p>
 </div>
 <p class="steps" aria-hidden="true">› Details &nbsp; skill · 2 steps · 1 call</p>
 </section>
@@ -228,7 +229,8 @@ footer p{margin:0 0 4px}
 <p class="act"><span class="tick" aria-hidden="true">✓</span><span>Read skill about-sha.md</span></p>
 <div class="sha">
 <dl>
-<div><dt>Local</dt><dd>The model, the memories, the tokens and the history stay on the computer.</dd></div>
+<div><dt>Local</dt><dd>Your data stays on your computer: the memories, the tokens and the history. The little that leaves goes through a privacy-first LLM provider, <a href="https://www.privatemode.ai/">Privatemode</a>.</dd></div>
+<div><dt>Private provider</dt><dd>Privatemode runs the model inside encrypted hardware in the EU. Neither Privatemode nor its host can read a request. It stores none and trains on none.</dd></div>
 <div><dt>Self-hosted</dt><dd>The computer has an owner, and it is not a company.</dd></div>
 <div><dt>Source-available</dt><dd>Free for personal use; commercial use needs a <a href="mailto:hello@axxlabs.ai">licence</a>. Anyone can read the code: <a href="https://github.com/axxlabs/sha-local-llm">sha-local-llm</a>, <a href="https://github.com/axxlabs/sha-app">sha-app</a>, <a href="https://github.com/axxlabs/sha-gateway">sha-gateway</a>.</dd></div>
 <div><dt>End-to-end encrypted</dt><dd>The app and the computer encrypt each message. The gateway between them can't read a message and keeps none. It does see that a device connects, and when.</dd></div>
