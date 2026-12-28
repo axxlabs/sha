@@ -58,6 +58,8 @@ figure video{display:block;width:100%;max-width:360px;height:auto;max-height:75v
 .follow p{margin:0}
 footer.col{margin-top:20vh;border-top:1px solid var(--line);padding:var(--block) 0 48px;font-size:15px;color:var(--muted)}
 footer p{margin:0 0 4px}
+article ul{margin:0 0 1em;padding-left:1.2em}
+article li{margin:0 0 .5em}
 </style>
 </head>
 <body>
@@ -102,6 +104,7 @@ h='<article id="'+esc(date)+'"><p class="date"><time datetime="'+esc(date)+'">'+
 if(title)h+='<h1>'+inline(title)+'</h1>';
 paras.forEach(function(x){x=x.trim();var m=x.match(/^!\[([^\]]*)\]\(([\w.\/-]+\.mp4)\)$/);
 if(m){var src='posts/'+m[2];h+='<figure><video controls playsinline preload="metadata" poster="'+src.replace(/\.mp4$/,'.jpg')+'" src="'+src+'" aria-label="'+esc(m[1]).replace(/"/g,'&quot;')+'"></video></figure>';return}
+var li=x.split('\n');if(li.every(function(l){return /^- /.test(l)})){h+='<ul>'+li.map(function(l){return '<li>'+inline(l.slice(2))+'</li>'}).join('')+'</ul>';return}
 h+='<p>'+inline(x).replace(/\n/g,'<br>')+'</p>'});
 return h+'</article>'}
 fetch('posts/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(list){
