@@ -3,12 +3,17 @@
 > sha is a private personal assistant that runs on a computer at home. It reads email, keeps a calendar, searches and browses the web, and remembers things, for one person: its owner. Self-hosted, source-available, end-to-end encrypted. Built by one engineer in the UK (Axxlabs).
 
 Facts:
+- Self-hosted: sha runs on a computer its owner has at home.
+- Three layers:
+  - The assistant plans and answers.
+  - Web agents browse for it.
+  - The reader, a small model on the owner's computer, reads pages, email and files. It passes on only what the task needs.
 - Memories, tokens and history stay on the owner's computer.
-- Three layers: the assistant plans and answers, web agents browse for it, and the reader, a small model on the owner's computer, reads pages, email and files and passes on only what the task needs.
-- The assistant and the web agents use a model at Privatemode (privatemode.ai), a privacy-first LLM provider: the model runs inside encrypted hardware in the EU, neither Privatemode nor its host can read a request, and it stores none and trains on none.
-- What leaves the computer: each request and what the reader passes on.
-- Each action that sends data out of the computer stops at an approval card that only a person can answer. Code enforces this, not the model.
-- The app (phone or laptop) and the computer encrypt each message (X25519 + ML-KEM-768, Double Ratchet, ChaCha20-Poly1305). The gateway between them cannot read messages and keeps none; it sees that a device connects, and when.
+- What leaves the computer: each request, and what the reader passes on.
+- That goes to a model at Privatemode (https://www.privatemode.ai/), a privacy-first LLM provider. The assistant and the web agents use it.
+- Privatemode runs the model inside encrypted hardware in the EU. Neither Privatemode nor its host can read a request. It stores none and trains on none.
+- An action that sends data out, such as an email, stops at an approval card that only a person can answer. Code enforces this, not the model.
+- The app (phone or laptop) and the computer encrypt each message (X25519 + ML-KEM-768, Double Ratchet, ChaCha20-Poly1305). The gateway between them cannot read messages and keeps none. It sees that a device connects, and when.
 - Runs on Linux with a 12 GB NVIDIA graphics card and 16 GB of RAM.
 - Free for personal use. Commercial use needs a licence (hello@axxlabs.ai).
 - Still in development.
@@ -21,6 +26,6 @@ Facts:
 
 ## Source
 
-- [sha-local-llm](https://github.com/axxlabs/sha-local-llm): runs on the owner's computer
+- [sha-local-llm](https://github.com/axxlabs/sha-local-llm): runs on the owner's computer, with the reader model
 - [sha-app](https://github.com/axxlabs/sha-app): the phone and laptop app
 - [sha-gateway](https://github.com/axxlabs/sha-gateway): relays encrypted messages, keeps nothing
