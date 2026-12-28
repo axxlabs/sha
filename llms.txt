@@ -6,7 +6,7 @@ Facts:
 - The model, memories, tokens and history stay on the owner's computer.
 - Each action that sends data out of the computer stops at an approval card that only a person can answer. Code enforces this, not the model.
 - The app (phone or laptop) and the computer encrypt each message (X25519 + ML-KEM-768, Double Ratchet, ChaCha20-Poly1305). The gateway between them cannot read messages and keeps none; it sees that a device connects, and when.
-- Runs on Linux with a 16 GB NVIDIA graphics card and 16 GB of RAM.
+- Runs on Linux with a 12 GB NVIDIA graphics card and 16 GB of RAM.
 - Free for personal use. Commercial use needs a licence (hello@axxlabs.ai).
 - Still in development. A local model is slower and less capable than a cloud one.
 
